@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="120" height="39" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    
+    <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="40%" stop-color="#cbd5e1"/>
+      <stop offset="80%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+
+    
+    <linearGradient id="bolsterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="30%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    
+    <linearGradient id="knifeHandleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#1e293b"/>
+      <stop offset="75%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    
+    <filter id="dropShadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    
+    <g fill="none" stroke="#64748b" stroke-width="2.4" opacity="0.75">
+      <path d="M 435,122 C 490,42 620,38 758,130 C 620,222 490,218 435,138"/>
+      <path d="M 435,125 C 495,62 630,60 758,130 C 630,200 495,198 435,135"/>
+    </g>
+
+    
+    <g fill="none" stroke="url(#wireGrad)" stroke-width="3.2" stroke-linecap="round">
+      
+      <path d="M 435,120 C 495,25 635,25 758,130"/>
+      
+      <path d="M 435,123 C 500,65 640,68 758,130"/>
+      
+      <path d="M 435,130 L 758,130" stroke-width="3.5"/>
+      
+      <path d="M 435,137 C 500,195 640,192 758,130"/>
+      
+      <path d="M 435,140 C 495,235 635,235 758,130"/>
+    </g>
+
+    
+    <g fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.8">
+      <path d="M 455,112 C 510,36 635,36 745,122"/>
+      <path d="M 465,128 L 745,128"/>
+      <path d="M 455,148 C 510,224 635,224 745,138"/>
+    </g>
+
+    
+    <path d="M 420,115               L 442,118               L 442,142               L 420,145 Z" fill="url(#bolsterGrad)" stroke="#475569" stroke-width="1"/>
+
+    
+    <path d="M 310,114               L 422,116               L 422,144               L 310,146 Z" fill="url(#bolsterGrad)" stroke="#64748b" stroke-width="1"/>
+
+    
+    <path d="M 288,108               L 312,112               L 312,148               L 288,152               C 282,144 282,116 288,108 Z" fill="url(#bolsterGrad)" stroke="#475569" stroke-width="1"/>
+
+    
+    <path d="M 65,108               C 130,102 215,106 288,108               L 288,152               C 225,150 140,158 68,162               C 46,163 40,146 42,130               C 44,114 54,109 65,108 Z" fill="url(#knifeHandleGrad)" stroke="#020617" stroke-width="1.2"/>
+
+    
+    <path d="M 65,108               C 130,102 215,106 288,108               L 288,111               C 215,109 130,105 65,111 Z" fill="#cbd5e1" opacity="0.85"/>
+
+    
+    <g fill="url(#bolsterGrad)" stroke="#0f172a" stroke-width="1">
+      <circle cx="98" cy="133" r="6.5"/>
+      <circle cx="168" cy="130" r="6.5"/>
+      <circle cx="238" cy="129" r="6.5"/>
+    </g>
+
+    
+    <g fill="#ffffff" opacity="0.75">
+      <circle cx="97" cy="132" r="2.5"/>
+      <circle cx="167" cy="129" r="2.5"/>
+      <circle cx="237" cy="128" r="2.5"/>
+    </g>
+  </g>
+</svg>

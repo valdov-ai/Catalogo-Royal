@@ -1,0 +1,154 @@
+<div class="casino-shell">
+  <!-- HEADER: Solo texto elegante -->
+  <header class="casino-header">
+    <p class="casino-header__eyebrow">MUSEMEX • EXPERIENCIA CULINARIA</p>
+    <h1 class="casino-header__title">Gira y Gana</h1>
+  </header>
+
+  <!-- CONTENEDOR CENTRAL: Lateral Izquierdo + Ruleta + Lateral Derecho -->
+  <main class="casino-stage">
+    <!-- Lateral Izquierdo con background-image -->
+    <aside
+      class="casino-side casino-side--left"
+      style="background-image: url('assets/img/BanerIzq.jpeg');"
+      aria-hidden="true"
+    ></aside>
+
+    <!-- Área central donde va tu componente/canvas de ruleta -->
+    <section class="casino-center">
+      <div class="casino-roulette-bg">
+
+          <!-- Ruleta -->
+<div class="ruleta-wrapper">
+      <div #wheelContainer class="wheel-box"></div>
+      <button type="button" class="btn-girar" (click)="girar()" [disabled]="girando()">
+        
+        <span>{{ girando() ? 'GIRANDO': 'GIRAR AHORA'}}</span> 
+      </button>
+</div>
+
+    @if (mostrarModal() && ganador()) {
+      <div class="modal-backdrop">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+          <h2>¡Felicidades!</h2>
+          
+          <section class="about fade-in-up">
+            <img class="about-img" [src]= "ganador()!.uImg" alt="Equipo trabajando" loading="lazy">
+            <div>
+                <p class="premio-ganador">{{ ganador()!.premio }}</p>
+                @if (ganador()!.descripcion) {<p class="premio-desc">{{ ganador()!.descripcion }}</p>}
+            </div>
+          </section>
+          
+
+        <div class="ls__form-card">
+            <p>
+            Un asesor certificado te visitará para una degustación gratuita en la comodidad de
+            tu hogar, donde te mostrará en vivo cómo cocinar sin aceite ni agua y te entregara tu premio.
+            </p>
+            
+            <form id="formulario" class="ls__form" (ngSubmit)="onSubmit()">
+                <label>
+                    
+                    <input
+                    type="text"
+                    name="nombre"
+                    placeholder="* Nombre"
+                    [ngModel]="lead().nombre"
+                    (ngModelChange)="updateField('nombre', $event)"
+                    required />
+                </label>
+
+                <label>
+                    
+                    <input
+                    type="email"
+                    name="email"
+                    placeholder="* correo"
+                    [ngModel]="lead().email"
+                    (ngModelChange)="updateField('email', $event)"
+                     />
+                </label>
+
+                <label>
+                    
+                    <input
+                    type="tel"
+                    name="telefono"
+                    maxlength="10"
+                    placeholder="* Telefono"
+                    [ngModel]="lead().telefono"
+                    (ngModelChange)="updateField('telefono', $event)"
+                    required />
+                </label>
+
+                <label>
+                    
+                    <input
+                    type="text"
+                    name="cp"
+                    maxlength="500"
+                    placeholder="* Dirección"
+                    [ngModel]="lead().cp"
+                    (ngModelChange)="updateField('cp', $event)"
+                    required />
+                </label>
+
+            <p class="ls__alert ls__alert--error" *ngIf="error()">{{ error() }}</p>
+            <p class="ls__alert ls__alert--success" *ngIf="success()">{{ success() }}</p>
+
+                <label class="ls__checkbox">
+                <input
+                    type="checkbox"
+                    name="consentimiento"
+                    [ngModel]="lead().consentimiento"
+                    (ngModelChange)="updateField('consentimiento', $event)"
+                    required
+                    aria-required="true" /> He leído y acepto el
+                    <button type="button" class="ls__link-btn" (click)="openAviso($event)">Aviso de Privacidad</button>
+                </label>
+                <label class="ls__checkbox">
+                <input
+                    type="checkbox"
+                    name="terminos"
+                    [ngModel]="lead().terminos"
+                    (ngModelChange)="updateField('terminos', $event)"
+                    required
+                    aria-required="true" /> Acepto los
+                    <button type="button" class="ls__link-btn" (click)="openTerminos($event)">Terminos y Condiciones</button>
+                </label>
+
+
+            <button type="submit" class="ls__submit" [disabled]="isSubmitting()">
+                {{ isSubmitting() ? 'Enviando...' : 'Confirmar Degustación' }}
+            </button>
+            </form>
+       
+        </div>
+          <button class="btn-cerrar" (click)="cerrarModal()">Cerrar</button>
+        </div>
+      </div>
+    }
+  <!-- FIN RULETA -->
+   <ng-content></ng-content>
+      </div>
+    </section>
+
+    <!-- Lateral Derecho con background-image -->
+    <aside
+      class="casino-side casino-side--right"
+      style="background-image: url('assets/img/BanerDer.jpeg');"
+      aria-hidden="true"
+    ></aside>
+  </main>
+
+  <!-- FOOTER: Texto legal / informativo -->
+  <footer class="casino-footer">
+    <p>
+      Dinámica promocional válida mediante degustación gratuita en domicilio •
+      <button type="button" class="ls__link-btn" (click)="openAviso($event)">
+        Aviso de Privacidad y Términos
+      </button>
+    </p>
+  </footer>
+</div>

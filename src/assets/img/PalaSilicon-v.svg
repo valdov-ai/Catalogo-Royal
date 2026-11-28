@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="327.9 -248.745 144.2 737.852" width="23.45" height="120" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    
+    <linearGradient id="redSilicone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="25%" stop-color="#ef4444"/>
+      <stop offset="70%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+
+    
+    <linearGradient id="siliconeEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="50%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+
+    
+    <linearGradient id="bolsterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="30%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    
+    <linearGradient id="knifeHandleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#1e293b"/>
+      <stop offset="75%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    
+    <filter id="dropShadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  
+<g transform="rotate(270 400 120)"><g filter="url(#dropShadow)">
+    
+    <path d="M 465,98               C 492,75 520,50 565,50               L 725,50               C 748,50 758,62 758,86               L 758,177               C 758,186 752,190 742,190               L 565,190               C 520,190 492,165 465,142 Z" fill="url(#redSilicone)" stroke="#991b1b" stroke-width="1.2"/>
+
+    
+    <path d="M 565,52               L 725,52               C 745,52 755,62 755,86               L 755,177               C 755,184 750,187 742,187               L 565,187               L 565,178               L 738,178               C 744,178 746,176 746,170               L 746,88               C 746,70 738,61 720,61               L 565,61 Z" fill="url(#siliconeEdge)" opacity="0.65"/>
+
+    
+    <path d="M 475,104               L 655,91               C 682,91 692,101 692,120               C 692,139 682,149 655,149               L 475,136 Z" fill="#b91c1c" opacity="0.35"/>
+
+    
+    <path d="M 550,58 L 718,58 C 732,58 742,64 746,74" fill="none" stroke="#fecaca" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+    
+    <rect x="454" y="95" width="14" height="50" rx="5" fill="url(#redSilicone)" stroke="#7f1d1d" stroke-width="1"/>
+
+    
+    <path d="M 310,104               L 454,99               L 454,141               L 310,136 Z" fill="url(#bolsterGrad)" stroke="#64748b" stroke-width="1"/>
+
+    
+    <path d="M 288,98               L 312,102               L 312,138               L 288,142               C 282,134 282,106 288,98 Z" fill="url(#bolsterGrad)" stroke="#475569" stroke-width="1"/>
+
+    
+    <path d="M 65,98               C 130,92 215,96 288,98               L 288,142               C 225,140 140,148 68,152               C 46,153 40,136 42,120               C 44,104 54,99 65,98 Z" fill="url(#knifeHandleGrad)" stroke="#020617" stroke-width="1.2"/>
+
+    
+    <path d="M 65,98               C 130,92 215,96 288,98               L 288,101               C 215,99 130,95 65,101 Z" fill="#cbd5e1" opacity="0.85"/>
+
+    
+    <g fill="url(#bolsterGrad)" stroke="#0f172a" stroke-width="1">
+      <circle cx="98" cy="123" r="6.5"/>
+      <circle cx="168" cy="120" r="6.5"/>
+      <circle cx="238" cy="119" r="6.5"/>
+    </g>
+
+    
+    <g fill="#ffffff" opacity="0.75">
+      <circle cx="97" cy="122" r="2.5"/>
+      <circle cx="167" cy="119" r="2.5"/>
+      <circle cx="237" cy="118" r="2.5"/>
+    </g>
+  </g></g></svg>

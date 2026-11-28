@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260">
+  <defs>
+    
+    <linearGradient id="smoothMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="30%" stop-color="#cbd5e1" />
+      <stop offset="65%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+
+    
+    <linearGradient id="continuousMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="25%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#64748b" />
+      <stop offset="90%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    
+    <filter id="dropShadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    
+    <path d="M 455,108 
+             C 485,80 515,48 545,45 
+             L 725,45 
+             C 748,45 758,60 758,85 
+             L 758,175 
+             C 758,200 748,215 725,215 
+             L 545,215 
+             C 515,212 485,180 455,152 Z" fill="url(#smoothMetal)" stroke="#64748b" stroke-width="1.2" />
+
+    
+    <path d="M 745,48 
+             C 755,55 758,68 758,85 
+             L 758,175 
+             C 758,192 755,205 745,212 
+             C 750,200 751,185 751,175 
+             L 751,85 
+             C 751,75 750,60 745,48 Z" fill="#ffffff" opacity="0.85" />
+
+    
+    <path d="M 60,115 
+             C 160,113 265,116 345,118 
+             L 458,108 
+             L 458,152 
+             L 345,142 
+             C 265,144 160,147 60,145 
+             C 42,144 35,137 35,130 
+             C 35,123 42,116 60,115 Z" fill="url(#continuousMetal)" stroke="#64748b" stroke-width="1.2" />
+
+    
+    <path d="M 80,122 C 190,120 300,121 445,116" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+  </g>
+</svg>

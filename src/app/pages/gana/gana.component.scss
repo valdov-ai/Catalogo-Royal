@@ -1,0 +1,491 @@
+.ruleta-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+.ruleta-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel-box {
+  width: min(560px, 92vw);
+  height: min(560px, 92vw);
+  max-width: 99vw;
+  max-height: 99vw;
+}
+
+.puntero {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-card {
+      background: #ffffff;
+      color: #1e293b;
+      padding: 2rem;
+      border-radius: 14px;
+      width: min(90vw, 700px);
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .premio-ganador {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0.75rem 0;
+      color: #0f172a;
+    }
+    .premio-desc {
+      font-size: 0.95rem;
+      color: #475569;
+      margin-bottom: 1.5rem;
+    }
+    .btn-cerrar {
+      padding: 0.6rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background: #9ea8be;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+/* Form side */
+.ls__form-card {
+  padding: 1.75rem 1.5rem;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #dde5f0;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  position: sticky;
+  top: 1.25rem;
+}
+
+.ls__form-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.6rem;
+  color: #14213d;
+}
+
+.ls__form-card p {
+  margin: 0 0 0.9rem;
+  font-size: 0.98rem;
+  color: #4a5563;
+}
+
+.ls__form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.ls__form label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  color: #374151;
+  text-align: left;
+}
+
+.ls__form input {
+  border-radius: 10px;
+  border: 1px solid #ccd5e4;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  background: #f9fafb;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.ls__form input::placeholder {
+  color: #9ca3af;
+}
+
+.ls__form input:focus {
+  border-color: #004a8f;
+  box-shadow: 0 0 0 2px rgba(0, 74, 143, 0.25);
+  background: #ffffff;
+}
+
+/* Mensajes */
+.ls__alert {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+}
+
+.ls__alert--error {
+  color: #b91c1c;
+}
+
+.ls__alert--success {
+  color: #047857;
+}
+
+/* Botón principal en azul corporativo */
+.ls__submit {
+  margin-top: 0.45rem;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  background: #004a8f;
+  color: #f9fafb;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(0, 74, 143, 0.4);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ls__submit:hover:not(:disabled) {
+  background: #00366a;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 54, 106, 0.5);
+}
+
+.ls__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.ls__privacy {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+/* Checkbox consentimiento */
+.ls__checkbox {
+  display: block !important;
+  grid-template-columns: 16px 1fr;
+  gap: 0.55rem;
+  align-items: start;
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  color: #4b5563;
+  line-height: 1.35;
+  grid-auto-flow: column;
+    justify-content: stretch;
+    justify-items: end;
+    align-items: baseline;
+}
+
+.ls__checkbox input[type='checkbox'] {
+  margin: 0.15rem 0 0;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  accent-color: #004a8f;
+  cursor: pointer;
+}
+
+.ls__checkbox a {
+  color: #004a8f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ls__checkbox a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.ls__link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #004a8f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font: inherit;
+  cursor: pointer;
+}
+.fade-in-up {
+  //opacity: 0;
+  transform: translateY(18px);
+  animation: fade-in-up 0.6s ease forwards;
+}
+
+.btn-girar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px; /* Grosor del anillo de luz */
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 193, 7, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Anillo de luces girando alrededor */
+.btn-girar::before {
+  content: '';
+  position: absolute;
+  width: 160%;
+  height: 450%;
+  background: conic-gradient(
+    from 0deg,
+    #ff0055,
+    #ffdd00,
+    #ffffff,
+    #ff9900,
+    #ff0055
+  );
+  animation: rotarLuces 2.2s linear infinite;
+}
+
+/* Interior del botón */
+.btn-girar span {
+  position: relative;
+  z-index: 1;
+  padding: 14px 36px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2a2118 0%, #120d09 100%);
+  color: #ffd700;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+/* Efecto al pasar el mouse y hacer clic */
+.btn-girar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 32px rgba(255, 215, 0, 0.8);
+}
+
+.btn-girar:active {
+  transform: scale(0.97);
+}
+
+/* Estado deshabilitado mientras gira la ruleta */
+.btn-girar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes rotarLuces {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+:host {
+  /* Paleta estricta de 4 colores */
+  --c-bg: #0f172a;       /* 1. Fondo base */
+  --c-surface: #1e293b;  /* 2. Header / Footer / Marcos */
+  --c-gold: #d4af37;     /* 3. Acento dorado sobrio */
+  --c-text: #f8fafc;     /* 4. Texto claro */
+
+  display: block;
+}
+
+.casino-shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ================= HEADER ================= */
+.casino-header {
+  background-color: var(--c-surface);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  padding: 1.15rem 1.5rem;
+  text-align: center;
+}
+
+.casino-header__eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.casino-header__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--c-text);
+}
+
+/* ================= ZONA CENTRAL (3 COLUMNAS) ================= */
+.casino-stage {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(320px, 860px) minmax(140px, 1fr);
+  align-items: stretch;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Laterales con imagen de fondo y velo oscuro para no distraer */
+.casino-side {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--c-bg);
+}
+
+/* Velo sutil usando solo los colores de la paleta para integrar las fotos 
+.casino-side::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.65),
+    rgba(15, 23, 42, 0.82)
+  );
+}*/
+
+.casino-side--left {
+  border-right: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.casino-side--right {
+  border-left: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Contenedor de la ruleta */
+.casino-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background-color: var(--c-bg);
+}
+
+.roulette-frame {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+  background-color: var(--c-surface);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.6);
+}
+
+/* ================= FOOTER ================= */
+.casino-footer {
+  background-color: var(--c-surface);
+  border-top: 1px solid rgba(212, 175, 55, 0.28);
+  padding: 0.9rem 1.5rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--c-text);
+  opacity: 0.9;
+}
+
+.casino-footer p {
+  margin: 0;
+}
+
+.ls__link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--c-gold);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ================= RESPONSIVE (MÓVIL / TABLET) ================= */
+@media (max-width: 820px) {
+  .casino-stage {
+    grid-template-columns: 1fr;
+  }
+
+  /* En pantallas chicas ocultamos los laterales para dar prioridad a la ruleta */
+  .casino-side {
+    display: none;
+  }
+
+  .casino-center {
+    padding: 1.25rem 1rem;
+  }
+}
+
+.casino-roulette-bg {
+  /* Dimensiones base para cubrir la pantalla o contenedor */
+  min-height: 77vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  /* 1. Color base oscuro */
+  background-color: #0d0208;
+
+  /* 2. Capas de degradados:
+     - Capa 1: Brillo central cálido/dorado detrás de la ruleta
+     - Capa 2: Rayos de luz giratorios/radiales sutiles
+     - Capa 3: Degradado radial principal (centro iluminado, bordes oscuros tipo viñeta) */
+  background-image: 
+    radial-gradient(circle at center, rgba(255, 215, 0, 0.18) 0%, rgba(255, 140, 0, 0.05) 35%, transparent 65%),
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 255, 255, 0.03) 0deg 10deg,
+      transparent 10deg 20deg
+    ),
+    radial-gradient(circle at center, #3b0918 0%, #1a030a 60%, #090104 100%);
+}
+
+/* Opcional: Destello ambiental animado detrás de la ruleta */
+.casino-roulette-bg::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 197, 24, 0.25) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: pulseGlow 4s infinite alternate ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}

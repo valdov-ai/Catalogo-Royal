@@ -20,9 +20,19 @@ export const routes: Routes = [
       import('./pages/aviso-privacidad/aviso-privacidad.component').then(m => m.AvisoPrivacidadComponent)
   },
   {
+    path: 'terminos-y-condiciones',
+    loadComponent: () =>
+      import('./pages/terminos-condiciones/terminos-condiciones.component').then(m => m.TerminosCondicionesComponent)
+  },
+  {
     path: 'cambia-tu-sarten',
     loadComponent: () =>
       import('./pages/landing-sarten/landing-sarten.component').then(m => m.LandingSartenComponent)
+  },
+  {
+    path: 'gana',
+    loadComponent: () =>
+      import('./pages/gana/gana.component').then(m => m.GanaComponent)
   },
   {
     path: 'cambia-tu-sarten/gracias',

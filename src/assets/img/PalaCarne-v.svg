@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="311.42 -238.745 177.16 737.852" width="28.81" height="120" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    
+    <linearGradient id="metalSurface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="35%" stop-color="#cbd5e1"/>
+      <stop offset="70%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+
+    
+    <linearGradient id="bolsterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="30%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    
+    <linearGradient id="knifeHandleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#1e293b"/>
+      <stop offset="75%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    
+    <linearGradient id="slotDepth" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+
+    
+    <filter id="dropShadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  
+<g transform="rotate(270 400 130)"><g filter="url(#dropShadow)">
+    
+    <path d="M 435,108               C 468,78 500,46 535,44               L 725,44               C 748,44 758,58 758,84               L 758,176               C 758,202 748,216 725,216               L 535,216               C 500,214 468,182 435,152 Z" fill="url(#metalSurface)" stroke="#64748b" stroke-width="1.2"/>
+
+    
+    <path d="M 745,47               C 755,54 758,68 758,84               L 758,176               C 758,192 755,206 745,213               C 750,200 751,185 751,176               L 751,84               C 751,75 750,60 745,47 Z" fill="#ffffff" opacity="0.85"/>
+
+    
+    <g fill="url(#slotDepth)" stroke="#cbd5e1" stroke-width="0.8">
+      <rect x="535" y="69" width="180" height="11" rx="5.5"/>
+      <rect x="520" y="96" width="200" height="11" rx="5.5"/>
+      <rect x="510" y="124.5" width="215" height="11" rx="5.5"/>
+      <rect x="520" y="153" width="200" height="11" rx="5.5"/>
+      <rect x="535" y="180" width="180" height="11" rx="5.5"/>
+    </g>
+
+    
+    <g fill="#f8fafc" opacity="0.7">
+      <rect x="536" y="78.5" width="178" height="1.5" rx="0.75"/>
+      <rect x="521" y="105.5" width="198" height="1.5" rx="0.75"/>
+      <rect x="511" y="134" width="213" height="1.5" rx="0.75"/>
+      <rect x="521" y="162.5" width="198" height="1.5" rx="0.75"/>
+      <rect x="536" y="189.5" width="178" height="1.5" rx="0.75"/>
+    </g>
+
+    
+    <path d="M 310,115               L 438,108               L 438,152               L 310,145 Z" fill="url(#bolsterGrad)" stroke="#64748b" stroke-width="1"/>
+
+    
+    <path d="M 288,108               L 312,112               L 312,148               L 288,152               C 282,144 282,116 288,108 Z" fill="url(#bolsterGrad)" stroke="#475569" stroke-width="1"/>
+
+    
+    <path d="M 65,108               C 130,102 215,106 288,108               L 288,152               C 225,150 140,158 68,162               C 46,163 40,146 42,130               C 44,114 54,109 65,108 Z" fill="url(#knifeHandleGrad)" stroke="#020617" stroke-width="1.2"/>
+
+    
+    <path d="M 65,108               C 130,102 215,106 288,108               L 288,111               C 215,109 130,105 65,111 Z" fill="#cbd5e1" opacity="0.85"/>
+
+    
+    <g fill="url(#bolsterGrad)" stroke="#0f172a" stroke-width="1">
+      <circle cx="98" cy="133" r="6.5"/>
+      <circle cx="168" cy="130" r="6.5"/>
+      <circle cx="238" cy="129" r="6.5"/>
+    </g>
+
+    
+    <g fill="#ffffff" opacity="0.75">
+      <circle cx="97" cy="132" r="2.5"/>
+      <circle cx="167" cy="129" r="2.5"/>
+      <circle cx="237" cy="128" r="2.5"/>
+    </g>
+  </g></g></svg>
