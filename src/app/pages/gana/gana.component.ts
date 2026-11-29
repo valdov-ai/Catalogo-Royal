@@ -138,11 +138,11 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
   listo = signal(false);
 
   premios: PremioItem[] = [
-    { label: '', backgroundColor: '#f7f1c9', premio:'Ganas una Pala', descripcion: 'Pala Servidora de acero.', uImg:'./assets/img/Pala.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#f7f1c9', premio:'Ganas un Cuchillo', descripcion: 'Cuchillo Santoku 5".', uImg:'./assets/img/Santoku.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#f7f1c9', premio:'Ganas una Espatula', descripcion: 'Espatula para carnes y pescado.', uImg:'/assets/img/PalaCarne.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#f7f1c9', premio:'Ganas una Globo', descripcion: 'Globo para Batir', uImg:'./assets/img/GloboBatir.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#f7f1c9', premio:'Ganas una Espatula', descripcion: 'Espatula de Silicon.', uImg:'/assets/img/PalaSilicon.jpeg', esGanador: true }
+    { label: '', backgroundColor: '#FAFAF0', premio:'Ganas una Pala', descripcion: 'Pala Servidora de acero.', uImg:'./assets/img/Pala.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#FAFAF0', premio:'Ganas un Cuchillo', descripcion: 'Cuchillo Santoku 5".', uImg:'./assets/img/Santoku.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#FAFAF0', premio:'Ganas una Espatula', descripcion: 'Espatula para carnes y pescado.', uImg:'/assets/img/PalaCarne.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#FAFAF0', premio:'Ganas una Globo', descripcion: 'Globo para Batir', uImg:'./assets/img/GloboBatir.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#FAFAF0', premio:'Ganas una Espatula', descripcion: 'Espatula de Silicon.', uImg:'/assets/img/PalaSilicon.jpeg', esGanador: true }
   ];
 
   girando = signal(false);

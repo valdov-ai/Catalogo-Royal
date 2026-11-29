@@ -2,7 +2,7 @@
   <!-- HEADER: Solo texto elegante -->
   <header class="casino-header">
     <p class="casino-header__eyebrow">MUSEMEX • EXPERIENCIA CULINARIA</p>
-    <h1 class="casino-header__title">Gira y Gana</h1>
+    <h1 class="casino-header__title">Gira y Descubre tu Regalo</h1>
   </header>
 
   <!-- CONTENEDOR CENTRAL: Lateral Izquierdo + Ruleta + Lateral Derecho -->
@@ -20,11 +20,8 @@
 
           <!-- Ruleta -->
 <div class="ruleta-wrapper">
+      <button type="button" class="btn-girar" (click)="girar()" [disabled]="girando()"><span>{{ girando() ? 'GIRANDO': 'GIRAR AHORA'}}</span> </button>
       <div #wheelContainer class="wheel-box"></div>
-      <button type="button" class="btn-girar" (click)="girar()" [disabled]="girando()">
-        
-        <span>{{ girando() ? 'GIRANDO': 'GIRAR AHORA'}}</span> 
-      </button>
 </div>
 
     @if (mostrarModal() && ganador()) {
@@ -43,8 +40,8 @@
 
         <div class="ls__form-card">
             <p>
-            Un asesor certificado te visitará para una degustación gratuita en la comodidad de
-            tu hogar, donde te mostrará en vivo cómo cocinar sin aceite ni agua y te entregara tu premio.
+            Un asesor autorizado te visitará para una degustación gratuita en la comodidad de tu hogar, 
+            donde te mostrará en vivo cómo cocinar sin aceite ni agua y te entregará tu regalo promocional.
             </p>
             
             <form id="formulario" class="ls__form" (ngSubmit)="onSubmit()">
@@ -145,9 +142,9 @@
   <!-- FOOTER: Texto legal / informativo -->
   <footer class="casino-footer">
     <p>
-      Dinámica promocional válida mediante degustación gratuita en domicilio •
-      <button type="button" class="ls__link-btn" (click)="openAviso($event)">
-        Aviso de Privacidad y Términos
+      Dinámica promocional sujeta a una degustación gratuita en domicilio •
+      <button type="button" class="ls__link-btn" (click)="openTerminos($event)">
+         Términos y Condiciones
       </button>
     </p>
   </footer>

@@ -28,7 +28,7 @@ export class AppComponent implements OnInit, OnDestroy {
     '/cambia-tu-sarten',
     '/cambia-tu-sarten#formulario',
     '/cambia-tu-sarten/gracias',
-    '/gana']);
+    '/gira-y-gana']);
 
   constructor(private router: Router) {
       this.router.events

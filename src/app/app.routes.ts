@@ -30,7 +30,12 @@ export const routes: Routes = [
       import('./pages/landing-sarten/landing-sarten.component').then(m => m.LandingSartenComponent)
   },
   {
-    path: 'gana',
+    path: 'royalprestige',
+    loadComponent: () =>
+      import('./pages/landing-sarten/landing-sarten.component').then(m => m.LandingSartenComponent)
+  },
+  {
+    path: 'gira-y-gana',
     loadComponent: () =>
       import('./pages/gana/gana.component').then(m => m.GanaComponent)
   },
