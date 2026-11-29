@@ -172,11 +172,11 @@
 /* Checkbox consentimiento */
 .ls__checkbox {
   display: block !important;
-  grid-template-columns: 16px 1fr;
+  grid-template-columns: 14px 1fr;
   gap: 0.55rem;
   align-items: start;
   margin-top: 0.35rem;
-  font-size: 0.86rem;
+  font-size: 10px;
   color: #4b5563;
   line-height: 1.35;
   grid-auto-flow: column;
@@ -188,7 +188,7 @@
 .ls__checkbox input[type='checkbox'] {
   margin: 0.15rem 0 0;
   width: 16px;
-  height: 16px;
+  height: 14px;
   flex: 0 0 16px;
   accent-color: #004a8f;
   cursor: pointer;
@@ -197,7 +197,7 @@
 .ls__checkbox a {
   color: #004a8f;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 1px;
 }
 
 .ls__checkbox a:hover {

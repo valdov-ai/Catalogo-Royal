@@ -30,7 +30,7 @@
           <h2>¡Felicidades!</h2>
           
           <section class="about fade-in-up">
-            <img class="about-img" [src]= "ganador()!.uImg" alt="Equipo trabajando" loading="lazy">
+            <img class="about-img" [src]= "ganador()!.uImg" alt="Regalo Promocional" loading="lazy">
             <div>
                 <p class="premio-ganador">{{ ganador()!.premio }}</p>
                 @if (ganador()!.descripcion) {<p class="premio-desc">{{ ganador()!.descripcion }}</p>}
@@ -101,7 +101,7 @@
                     [ngModel]="lead().consentimiento"
                     (ngModelChange)="updateField('consentimiento', $event)"
                     required
-                    aria-required="true" /> He leído y acepto el
+                    aria-required="true" /> Acepto el
                     <button type="button" class="ls__link-btn" (click)="openAviso($event)">Aviso de Privacidad</button>
                 </label>
                 <label class="ls__checkbox">
