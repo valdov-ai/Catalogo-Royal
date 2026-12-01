@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="359.941 -85.707 85.301 391.893" width="26.12" height="120" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    
+    <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="85%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+
+    
+    <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95"/>
+    </linearGradient>
+
+    
+    <linearGradient id="blackHandleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#1e293b"/>
+      <stop offset="75%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    
+    <linearGradient id="bolsterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="35%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+
+    
+    <filter id="dropShadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  
+  
+<g transform="rotate(270 400 110)"><g filter="url(#dropShadow)">
+    
+    <path d="M 416,72               L 552,72               C 574,72 585,106 590,146               C 545,152 470,154 422,154               L 422,116               L 416,116 Z" fill="url(#bladeGrad)" stroke="#64748b" stroke-width="1"/>
+
+    
+    <path d="M 422,149               C 470,149 545,147 588,144               L 590,146               C 545,152 470,154 422,154 Z" fill="url(#edgeGrad)"/>
+
+    
+    <g fill="#94a3b8" opacity="0.55">
+      <ellipse cx="445" cy="132" rx="4.5" ry="9.5"/>
+      <ellipse cx="461" cy="132" rx="4.5" ry="9.5"/>
+      <ellipse cx="477" cy="132" rx="4.5" ry="9.5"/>
+      <ellipse cx="493" cy="132" rx="4.5" ry="9.5"/>
+      <ellipse cx="509" cy="132" rx="4.5" ry="9.5"/>
+      <ellipse cx="525" cy="131.5" rx="4.5" ry="9"/>
+      <ellipse cx="541" cy="131" rx="4" ry="8.5"/>
+      <ellipse cx="556" cy="130" rx="4" ry="7.5"/>
+    </g>
+
+    
+    <g fill="#f8fafc" opacity="0.45">
+      <ellipse cx="446" cy="132" rx="2" ry="7"/>
+      <ellipse cx="462" cy="132" rx="2" ry="7"/>
+      <ellipse cx="478" cy="132" rx="2" ry="7"/>
+      <ellipse cx="494" cy="132" rx="2" ry="7"/>
+      <ellipse cx="510" cy="132" rx="2" ry="7"/>
+      <ellipse cx="526" cy="131.5" rx="2" ry="6.5"/>
+      <ellipse cx="542" cy="131" rx="1.8" ry="6"/>
+      <ellipse cx="557" cy="130" rx="1.8" ry="5.5"/>
+    </g>
+
+    
+    <path d="M 400,72               L 418,72               L 418,117               C 410,117 405,111 400,108 Z" fill="url(#bolsterGrad)" stroke="#475569" stroke-width="0.9"/>
+
+    
+    <path d="M 225,75               C 275,70 335,71 400,72               L 400,108               C 340,106 280,113 227,117               C 212,118 208,105 210,92               C 212,80 218,76 225,75 Z" fill="url(#blackHandleGrad)" stroke="#020617" stroke-width="1.1"/>
+
+    
+    <path d="M 230,78 C 280,74 335,75 395,76" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+
+    
+    <g fill="url(#bolsterGrad)" stroke="#0f172a" stroke-width="0.9">
+      <circle cx="255" cy="94" r="5"/>
+      <circle cx="330" cy="91" r="5"/>
+    </g>
+
+    
+    <g fill="#ffffff" opacity="0.7">
+      <circle cx="254" cy="93" r="2"/>
+      <circle cx="329" cy="90" r="2"/>
+    </g>
+  </g></g></svg>

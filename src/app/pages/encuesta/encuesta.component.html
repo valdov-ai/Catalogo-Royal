@@ -1,0 +1,350 @@
+<div class="form-page">
+  <div class="form-card">
+    <header class="form-header">
+      <p class="form-eyebrow">MUSEMEX • REGISTRO</p>
+      <h1 class="form-title">Encuesta de Nutrición y Salud</h1>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="folio">Folio</label>
+          <input
+                #primerCampo
+                id="folio"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="off"
+                class="form-input"
+                formControlName="folio"
+                placeholder="Ej. 00145"
+                (input)="soloNumeros($event, 'folio')"
+            />
+          @if (form.get('folio')?.invalid && form.get('folio')?.touched) {
+            <span class="form-error">Ingresa el folio.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lugar">Lugar</label>
+          <input
+            id="lugar"
+            type="text"
+            class="form-input"
+            formControlName="lugar"
+            placeholder="Ej. Expo / Plaza / Ciudad"
+          />
+          @if (form.get('lugar')?.invalid && form.get('lugar')?.touched) {
+            <span class="form-error">Ingresa el lugar.</span>
+          }
+        </div>
+      </div>
+
+      <!-- ¿LE GUSTA COCINAR? - RADIO (SÍ / NO) -->
+      <fieldset class="form-group form-fieldset">
+        <p class="form-label">¿Le gusta cocinar?</p>
+        <div class="tile-grid" role="radiogroup" aria-label="¿Le gusta cocinar?">
+          @for (op of opcionesGustaCocinar; track op.id) {
+            @let activo = form.get('gustaCocinar')?.value === op.id;
+            <button
+              type="button"
+              role="radio"
+              class="choice-tile choice-tile--compact"
+              [class.choice-tile--active]="activo"
+              [attr.aria-checked]="activo"
+              (click)="seleccionarRadio('gustaCocinar', op.id)"
+            >
+              <span class="choice-tile__radio" aria-hidden="true"></span>
+              <span class="choice-tile__title">{{ op.etiqueta }}</span>
+            </button>
+          }
+        </div>
+        @if (form.get('gustaCocinar')?.invalid && form.get('gustaCocinar')?.touched) {
+          <span class="form-error">Selecciona Sí o No.</span>
+        }
+      </fieldset>
+
+      <!-- ¿PARA CUÁNTAS PERSONAS COCINA? - OPCIÓN (1-3, 4-6, MÁS DE 6) -->
+      <fieldset class="form-group form-fieldset">
+        <p class="form-label">¿Para cuántas personas cocina?</p>
+        <div class="tile-grid" role="radiogroup" aria-label="¿Para cuántas personas cocina?">
+          @for (op of opcionesPersonas; track op.id) {
+            @let activo = form.get('personasCocina')?.value === op.id;
+            <button
+              type="button"
+              role="radio"
+              class="choice-tile choice-tile--compact"
+              [class.choice-tile--active]="activo"
+              [attr.aria-checked]="activo"
+              (click)="seleccionarRadio('personasCocina', op.id)"
+            >
+              <span class="choice-tile__radio" aria-hidden="true"></span>
+              <span class="choice-tile__title">{{ op.etiqueta }}</span>
+            </button>
+          }
+        </div>
+        @if (form.get('personasCocina')?.invalid && form.get('personasCocina')?.touched) {
+          <span class="form-error">Selecciona una cantidad.</span>
+        }
+      </fieldset>
+
+      <!-- ¿CON QUÉ UTENSILIOS COCINA EN CASA? - OPCIÓN MÚLTIPLE -->
+      <fieldset class="form-group form-fieldset">
+        <p class="form-label">
+          ¿Con qué utensilios cocina en casa?
+        </p>
+        <div class="tile-grid" role="group" aria-label="¿Con qué utensilios cocina en casa?">
+          @for (op of opcionesUtensilios; track op.id) {
+            @let activo = estaSeleccionado('utensilios', op.id);
+            <button
+              type="button"
+              role="checkbox"
+              class="choice-tile"
+              [class.choice-tile--active]="activo"
+              [attr.aria-checked]="activo"
+              (click)="toggleMultiple('utensilios', op.id)"
+            >
+              <span class="choice-tile__check" aria-hidden="true">
+                @if (activo) { ✓ }
+              </span>
+              <span class="choice-tile__title">{{ op.etiqueta }}</span>
+            </button>
+          }
+        </div>
+        @if (form.get('utensilios')?.invalid && form.get('utensilios')?.touched) {
+          <span class="form-error">Selecciona al menos un material.</span>
+        }
+      </fieldset>
+
+      <!-- ¿CUÁNTO INVIERTE A LA SEMANA EN ALIMENTOS? - OPCIÓN -->
+      <fieldset class="form-group form-fieldset">
+        <p class="form-label">¿Cuánto invierte a la semana en alimentos?</p>
+        <div class="tile-grid" role="radiogroup" aria-label="Inversión semanal en alimentos">
+          @for (op of opcionesInversion; track op.id) {
+            @let activo = form.get('inversionSemanal')?.value === op.id;
+            <button
+              type="button"
+              role="radio"
+              class="choice-tile"
+              [class.choice-tile--active]="activo"
+              [attr.aria-checked]="activo"
+              (click)="seleccionarRadio('inversionSemanal', op.id)"
+            >
+              <span class="choice-tile__radio" aria-hidden="true"></span>
+              <span class="choice-tile__title">{{ op.etiqueta }}</span>
+            </button>
+          }
+        </div>
+        @if (form.get('inversionSemanal')?.invalid && form.get('inversionSemanal')?.touched) {
+          <span class="form-error">Selecciona un rango de inversión.</span>
+        }
+      </fieldset>
+
+      <fieldset class="form-group form-fieldset">
+        <p class="form-label">
+          Para datos estadísticos, ¿usted a qué se dedica?
+        </p>
+        <div class="tile-grid" role="group" aria-label="Ocupación">
+          @for (op of opcionesOcupacion; track op.id) {
+            @let activo = estaSeleccionado('ocupacion', op.id);
+            <button
+              type="button"
+              role="checkbox"
+              class="choice-tile"
+              [class.choice-tile--active]="activo"
+              [attr.aria-checked]="activo"
+              (click)="toggleMultiple('ocupacion', op.id)"
+            >
+              <span class="choice-tile__check" aria-hidden="true">
+                @if (activo) { ✓ }
+              </span>
+              <span class="choice-tile__title">{{ op.etiqueta }}</span>
+            </button>
+          }
+        </div>
+        @if (form.get('ocupacion')?.invalid && form.get('ocupacion')?.touched) {
+          <span class="form-error">Selecciona al menos una ocupación.</span>
+        }
+      </fieldset>
+
+      <hr class="form-divider" />
+
+      <!-- DATOS DE CONTACTO (TEXTO) -->
+      <div class="form-group">
+        <label class="form-label" for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          type="text"
+          class="form-input"
+          formControlName="nombre"
+          placeholder="Nombre completo"
+        />
+        @if (form.get('nombre')?.invalid && form.get('nombre')?.touched) {
+          <span class="form-error">Ingresa el nombre completo.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="direccion">Colonia o Código Postal</label>
+        <input
+          id="direccion"
+          type="text"
+          class="form-input"
+          formControlName="direccion"
+          placeholder="Colonia o Código Postal"
+        />
+        @if (form.get('direccion')?.invalid && form.get('direccion')?.touched) {
+          <span class="form-error">Ingresa la dirección.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="telefono">Teléfono</label>
+        <input
+            id="telefono"
+            type="tel"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="10"
+            class="form-input"
+            formControlName="telefono"
+            placeholder="10 dígitos"
+            (input)="soloNumeros($event, 'telefono')"
+        />
+        @if (form.get('telefono')?.invalid && form.get('telefono')?.touched) {
+          <span class="form-error">Ingresa un teléfono válido.</span>
+        }
+      </div>
+
+      <!-- ¿Horario de llamada? - RADIO (Mañana, Medio día, Tarde) -->
+      <fieldset class="form-group form-fieldset">
+        <p class="form-label">¿Horario de llamada?</p>
+        <div class="tile-grid" role="radiogroup" aria-label="¿Horario de llamada?">
+          @for (op of opcionesLlamada; track op.id) {
+            @let activo = form.get('horarioLlamada')?.value === op.id;
+            <button
+              type="button"
+              role="radio"
+              class="choice-tile choice-tile--compact"
+              [class.choice-tile--active]="activo"
+              [attr.aria-checked]="activo"
+              (click)="seleccionarRadio('horarioLlamada', op.id)"
+            >
+              <span class="choice-tile__radio" aria-hidden="true"></span>
+              <span class="choice-tile__title">{{ op.etiqueta }}</span>
+            </button>
+          }
+        </div>
+        @if (form.get('horarioLlamada')?.invalid && form.get('horarioLlamada')?.touched) {
+          <span class="form-error">Selecciona un horario.</span>
+        }
+      </fieldset>
+
+      <hr class="form-divider" />
+
+      <!-- ACTITUD - RADIO (ICONOS :), :|, :() -->
+      <fieldset class="form-group form-fieldset">
+        <p class="form-label">A</p>
+        <div class="tile-grid" role="radiogroup" aria-label="Actitud">
+          @for (op of opcionesActitud; track op.id) {
+            @let activo = form.get('actitud')?.value === op.id;
+            <button
+              type="button"
+              role="radio"
+              class="choice-tile choice-tile--square"
+              [class.choice-tile--active]="activo"
+              [attr.aria-checked]="activo"
+              [attr.aria-label]="op.etiqueta"
+              (click)="seleccionarRadio('actitud', op.id)"
+            >
+              <span class="choice-tile__radio" aria-hidden="true"></span>
+
+              @switch (op.icono) {
+                @case ('feliz') {
+                  <svg class="face-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                    <line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
+                }
+                @case ('neutral') {
+                  <svg class="face-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="8" y1="15" x2="16" y2="15" />
+                    <line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
+                }
+                @case ('triste') {
+                  <svg class="face-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M16 16s-1.5-2-4-2-4 2-4 2" />
+                    <line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
+                }
+              }
+            </button>
+          }
+        </div>
+        @if (form.get('actitud')?.invalid && form.get('actitud')?.touched) {
+          <span class="form-error">Selecciona la actitud.</span>
+        }
+      </fieldset>
+
+      <!-- CLASIFICACIÓN - RADIO (+, -, x) -->
+      <fieldset class="form-group form-fieldset">
+        <p class="form-label">I</p>
+        <div class="tile-grid" role="radiogroup" aria-label="Clasificación">
+          @for (op of opcionesClasificacion; track op.id) {
+            @let activo = form.get('clasificacion')?.value === op.id;
+            <button
+              type="button"
+              role="radio"
+              class="choice-tile choice-tile--square"
+              [class.choice-tile--active]="activo"
+              [attr.aria-checked]="activo"
+              (click)="seleccionarRadio('clasificacion', op.id)"
+            >
+              <span class="choice-tile__radio" aria-hidden="true"></span>
+              <span class="choice-tile__symbol">{{ op.etiqueta }}</span>
+            </button>
+          }
+        </div>
+        @if (form.get('clasificacion')?.invalid && form.get('clasificacion')?.touched) {
+          <span class="form-error">Selecciona una clasificación.</span>
+        }
+      </fieldset>
+
+      <button type="submit" class="submit-btn">
+        Guardar Registro
+      </button>
+    </form>
+    @if (guardadoExitoso()) {
+      <div
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-exito-titulo"
+        (click)="cerrarModalExito()"
+      >
+        <div class="modal-card" (click)="$event.stopPropagation()">
+          <span class="modal-badge" aria-hidden="true">✓</span>
+          <h2 id="modal-exito-titulo" class="modal-title">Éxito</h2>
+          <p class="modal-text">
+            La encuesta se guardó correctamente.
+          </p>
+          <button
+            type="button"
+            class="modal-btn"
+            (click)="cerrarModalExito()"
+          >
+            Aceptar
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="309.397 -230.475 187.206 739.24" width="30.39" height="120" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <!-- Gradiente metálico pulido para el cuerpo y dientes de la cuchara -->
+    <linearGradient id="spoonMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="30%" stop-color="#e2e8f0"/>
+      <stop offset="65%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <!-- Gradiente de concavidad profunda para el interior del cuenco -->
+    <linearGradient id="bowlDepth" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#475569" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#cbd5e1" stop-opacity="0.2"/>
+      <stop offset="80%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <!-- Gradiente cilíndrico continuo para el mango metálico liso -->
+    <linearGradient id="smoothHandleMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="28%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#64748b"/>
+      <stop offset="92%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <!-- Sombra suave -->
+    <filter id="dropShadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  
+<g transform="rotate(270 400 130)"><g filter="url(#dropShadow)">
+    <!--
+      Cuchara para pasta estilo imagen adjunta:
+      - Mango metálico liso y continuo a la izquierda (sin ranuras ni bordes)
+      - Cuenco con corona de dientes redondeados alrededor y 3 ranuras alargadas de drenaje en el centro
+    -->
+    <path fill-rule="evenodd" d="M 55,116              C 175,114 295,117 390,119              L 470,115              C 488,97 506,77 528,67              C 533,43 554,42 560,64              C 572,61 584,60 596,60              C 602,36 625,36 631,61              C 643,63 655,66 666,70              C 679,48 700,56 694,81              C 705,88 715,96 723,105              C 744,91 759,108 743,125              C 746,130 746,136 743,141              C 759,158 744,175 723,161              C 715,170 705,178 694,185              C 700,210 679,218 666,196              C 655,200 643,203 631,205              C 625,230 602,230 596,206              C 584,206 572,205 560,202              C 554,224 533,223 528,199              C 506,189 488,169 470,151              L 390,147              C 295,149 175,152 55,150              C 38,149 32,141 32,133              C 32,125 38,117 55,116 Z               M 588,108              C 583,108 579,112 579,117              L 579,149              C 579,154 583,158 588,158              C 593,158 597,154 597,149              L 597,117              C 597,112 593,108 588,108 Z               M 622,98              C 616,98 611,103 611,109              L 611,157              C 611,163 616,168 622,168              C 628,168 633,163 633,157              L 633,109              C 633,103 628,98 622,98 Z               M 656,108              C 651,108 647,112 647,117              L 647,149              C 647,154 651,158 656,158              C 661,158 665,154 665,149              L 665,117              C 665,112 661,108 656,108 Z" fill="url(#spoonMetal)" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round"/>
+
+    <!-- Concavidad interior del cuenco (con recortes en las 3 ranuras para mantener transparencia) -->
+    <path fill-rule="evenodd" d="M 622,68              C 676,68 718,97 718,133              C 718,169 676,198 622,198              C 568,198 526,169 526,133              C 526,97 568,68 622,68 Z               M 588,108              C 583,108 579,112 579,117              L 579,149              C 579,154 583,158 588,158              C 593,158 597,154 597,149              L 597,117              C 597,112 593,108 588,108 Z               M 622,98              C 616,98 611,103 611,109              L 611,157              C 611,163 616,168 622,168              C 628,168 633,163 633,157              L 633,109              C 633,103 628,98 622,98 Z               M 656,108              C 651,108 647,112 647,117              L 647,149              C 647,154 651,158 656,158              C 661,158 665,154 665,149              L 665,117              C 665,112 661,108 656,108 Z" fill="url(#bowlDepth)"/>
+
+    <!-- Reflejo especular interior del cuenco -->
+    <ellipse cx="622" cy="133" rx="92" ry="61" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.65"/>
+
+    <!-- Sombreado y volumen cilíndrico continuo sobre el mango metálico liso -->
+    <path d="M 55,116              C 175,114 295,117 390,119              L 470,115              L 470,151              L 390,147              C 295,149 175,152 55,150              C 38,149 32,141 32,133              C 32,125 38,117 55,116 Z" fill="url(#smoothHandleMetal)" opacity="0.85"/>
+
+    <!-- Línea de brillo continua a lo largo del mango liso (sin ranuras ni bordes) -->
+    <path d="M 72,123 C 195,121 325,122 462,120" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  </g></g></svg>

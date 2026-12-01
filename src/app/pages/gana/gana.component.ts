@@ -142,7 +142,8 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Cuchillo', descripcion: 'Cuchillo Santoku 5".', uImg:'./assets/img/Santoku.jpeg', esGanador: true },
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Espatula', descripcion: 'Espatula, Precision Series.', uImg:'/assets/img/PalaCarne.jpeg', esGanador: true },
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Batidor de Globo', descripcion: 'Batidor de Globo, Precision Series.', uImg:'./assets/img/GloboBatir.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Espatula', descripcion: 'Espatula de Silicon, Precision Series.', uImg:'/assets/img/PalaSilicon.jpeg', esGanador: true }
+    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Cuchillo CH', descripcion: 'Cuchillo Santoku 3.5".', uImg:'/assets/img/Santoku3.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Cuchara', descripcion: 'Cuchara para Pasta de acero.', uImg:'/assets/img/CucharaSopa.jpeg', esGanador: true }
   ];
 
   girando = signal(false);
@@ -155,7 +156,8 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
       1: './assets/img/santoku-v.svg',
       2: './assets/img/PalaCarne-v.svg',
       3: './assets/img/globo-v.svg',
-      4: './assets/img/PalaSilicon-v.svg'
+      4: './assets/img/santoku3-v.svg',
+      5: './assets/img/cucharaPasta-v.svg'
     };
 
     const [, overlayImg] = await Promise.all([

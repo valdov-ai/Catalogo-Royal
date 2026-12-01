@@ -46,6 +46,12 @@ export interface ReferidoLandingPayload {
   utm_content: string; 
 }
 
+export interface RespuestasPayload {
+  pregunta_id: number;
+  valor: string;
+  identificador_sesion: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class RegistroSupabaseService {
   private readonly SUPABASE_URL = 'https://xjzcphcywxrsvoavnhkd.supabase.co';
@@ -205,6 +211,28 @@ guardarReferido(clienteId: string, payload: ReferidoPayload): Observable<boolean
         map(() => true),
         catchError(err => {
           console.error('Prospecto error', err);
+          return of(false);
+        })
+      );
+  }
+
+  guardarRespuestas(payload: RespuestasPayload): Observable<boolean> {
+    const body = {
+      pregunta_id: payload.pregunta_id,
+      valor: payload.valor,
+      identificador_sesion: payload.identificador_sesion
+    };
+  
+    return this.http
+      .post(
+        `${this.SUPABASE_API_URL}/respuestas`,
+        body,
+        { headers: this.headers() }
+      )
+      .pipe(
+        map(() => true),
+        catchError(err => {
+          console.error('respuestas error', err);
           return of(false);
         })
       );

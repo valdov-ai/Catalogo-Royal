@@ -50,6 +50,12 @@ export const routes: Routes = [
       import('./pages/prospeccion/prospeccion.component').then(m => m.ProspeccionComponent)
   },
   {
+    path: 'encuesta',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/encuesta/encuesta.component').then(m => m.EncuestaComponent)
+  },
+  {
     path: 'login',
     canActivate: [guestGuard],
     loadComponent: () =>
