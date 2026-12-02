@@ -52,6 +52,12 @@ export interface RespuestasPayload {
   identificador_sesion: string;
 }
 
+export interface RespuestaItem {
+  pregunta_id: number;
+  valor: string;
+  identificador_sesion: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class RegistroSupabaseService {
   private readonly SUPABASE_URL = 'https://xjzcphcywxrsvoavnhkd.supabase.co';
@@ -233,6 +239,22 @@ guardarReferido(clienteId: string, payload: ReferidoPayload): Observable<boolean
         map(() => true),
         catchError(err => {
           console.error('respuestas error', err);
+          return of(false);
+        })
+      );
+  }
+
+  guardarEncuestaCompleta(respuestas: RespuestaItem[]): Observable<boolean> {
+    return this.http
+      .post(
+        `${this.SUPABASE_API_URL}/rpc/guardar_encuesta_completa`,
+        { p_respuestas: respuestas },
+        { headers: this.headers() }
+      )
+      .pipe(
+        map(() => true),
+        catchError((err) => {
+          console.error('Error transaccional al guardar encuesta:', err);
           return of(false);
         })
       );
