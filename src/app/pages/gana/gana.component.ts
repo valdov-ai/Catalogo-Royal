@@ -142,8 +142,8 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Cuchillo', descripcion: 'Cuchillo Santoku 5".', uImg:'./assets/img/Santoku.jpeg', esGanador: true },
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Espatula', descripcion: 'Espatula, Precision Series.', uImg:'/assets/img/PalaCarne.jpeg', esGanador: true },
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Batidor de Globo', descripcion: 'Batidor de Globo, Precision Series.', uImg:'./assets/img/GloboBatir.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Cuchillo CH', descripcion: 'Cuchillo Santoku 3.5".', uImg:'/assets/img/Santoku3.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Cuchara', descripcion: 'Cuchara para Pasta de acero.', uImg:'/assets/img/CucharaSopa.jpeg', esGanador: true }
+    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Cuchillo CH', descripcion: 'Cuchillo Santoku 3.5".', uImg:'/assets/img/Santoku35.png', esGanador: true },
+    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Cuchara', descripcion: 'Cuchara para Pasta de acero.', uImg:'/assets/img/CucharaPasta.png', esGanador: true }
   ];
 
   girando = signal(false);
@@ -153,10 +153,10 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
   async ngAfterViewInit() {
     const rutasImagenes: Record<number, string> = {
       0: './assets/img/pala-v.svg',
-      1: './assets/img/santoku-v.svg',
+      1: './assets/img/santoku-5.svg',
       2: './assets/img/PalaCarne-v.svg',
       3: './assets/img/globo-v.svg',
-      4: './assets/img/santoku3-v.svg',
+      4: './assets/img/santoku-3.svg',
       5: './assets/img/cucharaPasta-v.svg'
     };
 
