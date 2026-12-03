@@ -139,10 +139,10 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
 
   premios: PremioItem[] = [
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Espatula', descripcion: 'Espatula Servidora de acero.', uImg:'./assets/img/Pala.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Cuchillo', descripcion: 'Cuchillo Santoku 5".', uImg:'./assets/img/Santoku.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Cuchillo 5"', descripcion: 'Cuchillo Santoku 5".', uImg:'./assets/img/Santoku.jpeg', esGanador: true },
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Espatula', descripcion: 'Espatula, Precision Series.', uImg:'/assets/img/PalaCarne.jpeg', esGanador: true },
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Batidor de Globo', descripcion: 'Batidor de Globo, Precision Series.', uImg:'./assets/img/GloboBatir.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Cuchillo CH', descripcion: 'Cuchillo Santoku 3.5".', uImg:'/assets/img/Santoku35.png', esGanador: true },
+    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Cuchillo 3.5"', descripcion: 'Cuchillo Santoku 3.5".', uImg:'/assets/img/Santoku35.png', esGanador: true },
     { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Cuchara', descripcion: 'Cuchara para Pasta de acero.', uImg:'/assets/img/CucharaPasta.png', esGanador: true }
   ];
 
@@ -156,7 +156,7 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
       1: './assets/img/santoku-5.svg',
       2: './assets/img/PalaCarne-v.svg',
       3: './assets/img/globo-v.svg',
-      4: './assets/img/santoku-3.svg',
+      4: './assets/img/santoku-3V.svg',
       5: './assets/img/cucharaPasta-v.svg'
     };
 
