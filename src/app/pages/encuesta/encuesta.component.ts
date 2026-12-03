@@ -203,6 +203,7 @@ export class EncuestaComponent implements OnInit {
       this.form.markAllAsTouched();
       return;
     }
+    const identificadorSesion: string = crypto.randomUUID();
 
     const user = this.usuarioActual();
     const folio: string = this.form.get('folio')?.value ?? '';
@@ -221,20 +222,20 @@ export class EncuestaComponent implements OnInit {
     const clasificacion: string = this.obtenerValorRadio('clasificacion');
 
     const respuestas = [
-      { pregunta_id: 1, valor: nombre.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 2, valor: telefono, identificador_sesion: folio },
-      { pregunta_id: 3, valor: direccion.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 4, valor: horarioLlamada.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 5, valor: gustaCocinar.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 6, valor: personasCocina.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 7, valor: utensilios.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 8, valor: inversionSemanal.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 9, valor: ocupacion.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 10, valor: actitud.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 11, valor: clasificacion, identificador_sesion: folio },
-      { pregunta_id: 12, valor: encuestador, identificador_sesion: folio },
-      { pregunta_id: 13, valor: lugar.toUpperCase(), identificador_sesion: folio },
-      { pregunta_id: 14, valor: folio, identificador_sesion: folio },
+      { pregunta_id: 1, valor: nombre.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 2, valor: telefono, identificador_sesion: identificadorSesion },
+      { pregunta_id: 3, valor: direccion.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 4, valor: horarioLlamada.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 5, valor: gustaCocinar.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 6, valor: personasCocina.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 7, valor: utensilios.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 8, valor: inversionSemanal.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 9, valor: ocupacion.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 10, valor: actitud.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 11, valor: clasificacion, identificador_sesion: identificadorSesion },
+      { pregunta_id: 12, valor: encuestador, identificador_sesion: identificadorSesion },
+      { pregunta_id: 13, valor: lugar.toUpperCase(), identificador_sesion: identificadorSesion },
+      { pregunta_id: 14, valor: folio, identificador_sesion: identificadorSesion },
     ];
 
     this.enviando.set(true);
