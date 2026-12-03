@@ -2,10 +2,74 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, catchError, map } from 'rxjs';
 
-  export interface IdRPOption {
-    id: string;
-    nombre: string;
-  }
+//#region Configuración y variables Tablero
+export type EstadoSeguimiento = 'nuevo' | 'cita' | 'rellamar' | 'cancelado';
+
+export interface SeguimientoEncuestaRow {
+  identificador_sesion: string;
+  estado: EstadoSeguimiento;
+  motivo_cancelacion: string | null;
+  actualizado_por: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CitaRegistro {
+  id?: number;
+  identificador_sesion: string;
+  direccion: string;
+  fecha_cita: string;
+  notas?: string | null;
+  creado_por?: string | null;
+  created_at?: string;
+}
+
+export interface RellamadoRegistro {
+  id?: number;
+  identificador_sesion: string;
+  fecha_rellamado: string;
+  notas?: string | null;
+  creado_por?: string | null;
+  created_at?: string;
+}
+
+export interface RespuestaDbRow {
+  id: number;
+  pregunta_id: number;
+  valor: string;
+  identificador_sesion: string;
+  created_at: string;
+}
+
+export interface EncuestaTarjeta {
+  sesion: string;
+  fechaCreacion: string;
+  folio: string;
+  nombre: string;
+  telefono: string;
+  telefonoLimpio: string;
+  direccion: string;
+  lugar: string;
+  encuestador: string;
+  gustaCocinar: string;
+  personasCocina: string;
+  utensilios: string;
+  inversionSemanal: string;
+  ocupacion: string;
+  horarioLlamada: string;
+  actitud: string;
+  clasificacion: string;
+  estado: EstadoSeguimiento;
+  motivoCancelacion: string;
+  citas: CitaRegistro[];
+  rellamados: RellamadoRegistro[];
+}
+//#endregion
+
+export interface IdRPOption {
+  id: string;
+  nombre: string;
+}
 
 export interface ClientePayload {
   nombre: string;
@@ -259,4 +323,74 @@ guardarReferido(clienteId: string, payload: ReferidoPayload): Observable<boolean
         })
       );
   }
+
+//#region Metodos Tablero
+  private construirHeadersConPrefer(prefer: string): HttpHeaders | Record<string, string> {
+    const base = this.headers();
+    if (base instanceof HttpHeaders) {
+      return base.set('Prefer', prefer);
+    }
+    return {
+      ...(base as Record<string, string>),
+      Prefer: prefer,
+    };
+  }
+
+  obtenerRespuestasRaw(): Observable<RespuestaDbRow[]> {
+    return this.http.get<RespuestaDbRow[]>(
+      `${this.SUPABASE_API_URL}/respuestas?select=id,pregunta_id,valor,identificador_sesion,created_at&order=created_at.desc`,
+      { headers: this.headers() }
+    );
+  }
+
+  obtenerSeguimientos(): Observable<SeguimientoEncuestaRow[]> {
+    return this.http.get<SeguimientoEncuestaRow[]>(
+      `${this.SUPABASE_API_URL}/seguimiento_encuestas?select=*`,
+      { headers: this.headers() }
+    );
+  }
+
+  obtenerCitasSeguimiento(): Observable<CitaRegistro[]> {
+    return this.http.get<CitaRegistro[]>(
+      `${this.SUPABASE_API_URL}/seguimiento_citas?select=*&order=fecha_cita.desc`,
+      { headers: this.headers() }
+    );
+  }
+
+  obtenerRellamadosSeguimiento(): Observable<RellamadoRegistro[]> {
+    return this.http.get<RellamadoRegistro[]>(
+      `${this.SUPABASE_API_URL}/seguimiento_rellamados?select=*&order=fecha_rellamado.desc`,
+      { headers: this.headers() }
+    );
+  }
+
+  upsertEstadoSeguimiento(payload: {
+    identificador_sesion: string;
+    estado: EstadoSeguimiento;
+    motivo_cancelacion?: string | null;
+    actualizado_por?: string | null;
+  }): Observable<SeguimientoEncuestaRow[]> {
+    return this.http.post<SeguimientoEncuestaRow[]>(
+      `${this.SUPABASE_API_URL}/seguimiento_encuestas?on_conflict=identificador_sesion`,
+      payload,
+      { headers: this.construirHeadersConPrefer('resolution=merge-duplicates,return=representation') }
+    );
+  }
+
+  agregarCitaSeguimiento(cita: CitaRegistro): Observable<CitaRegistro[]> {
+    return this.http.post<CitaRegistro[]>(
+      `${this.SUPABASE_API_URL}/seguimiento_citas`,
+      cita,
+      { headers: this.construirHeadersConPrefer('return=representation') }
+    );
+  }
+
+  agregarRellamadoSeguimiento(rellamado: RellamadoRegistro): Observable<RellamadoRegistro[]> {
+    return this.http.post<RellamadoRegistro[]>(
+      `${this.SUPABASE_API_URL}/seguimiento_rellamados`,
+      rellamado,
+      { headers: this.construirHeadersConPrefer('return=representation') }
+    );
+  }
+//#endregion
 }

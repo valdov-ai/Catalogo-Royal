@@ -56,6 +56,12 @@ export const routes: Routes = [
       import('./pages/encuesta/encuesta.component').then(m => m.EncuestaComponent)
   },
   {
+    path: 'tablero',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/tablero-encuestas/tablero-encuestas.component').then(m => m.TableroEncuestasComponent)
+  },
+  {
     path: 'login',
     canActivate: [guestGuard],
     loadComponent: () =>

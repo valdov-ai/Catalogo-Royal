@@ -1,0 +1,327 @@
+<section class="tablero-page">
+  <header class="tablero-header">
+    <div>
+      <p class="tablero-eyebrow">MUSEMEX • SEGUIMIENTO DE LEADS</p>
+    </div>
+
+    <button type="button" class="btn-refresh" (click)="cargarTablero()" [disabled]="cargando()">
+      {{ cargando() ? 'Actualizando...' : 'Actualizar' }}
+    </button>
+  </header>
+
+  <!-- FILTROS DE ESTADO -->
+  <nav class="filtros-bar" aria-label="Filtrar encuestas por estado">
+    <button
+      type="button"
+      class="filtro-chip"
+      [class.filtro-chip--active]="filtroActual() === 'todos'"
+      (click)="cambiarFiltro('todos')"
+    >
+      Todos <span class="filtro-badge">{{ contadores().todos }}</span>
+    </button>
+
+    <button
+      type="button"
+      class="filtro-chip"
+      [class.filtro-chip--active]="filtroActual() === 'nuevo'"
+      (click)="cambiarFiltro('nuevo')"
+    >
+      Nuevos <span class="filtro-badge">{{ contadores().nuevo }}</span>
+    </button>
+
+    <button
+      type="button"
+      class="filtro-chip"
+      [class.filtro-chip--active]="filtroActual() === 'cita'"
+      (click)="cambiarFiltro('cita')"
+    >
+      Cita <span class="filtro-badge">{{ contadores().cita }}</span>
+    </button>
+
+    <button
+      type="button"
+      class="filtro-chip"
+      [class.filtro-chip--active]="filtroActual() === 'rellamar'"
+      (click)="cambiarFiltro('rellamar')"
+    >
+      Rellamar <span class="filtro-badge">{{ contadores().rellamar }}</span>
+    </button>
+
+    <button
+      type="button"
+      class="filtro-chip"
+      [class.filtro-chip--active]="filtroActual() === 'cancelado'"
+      (click)="cambiarFiltro('cancelado')"
+    >
+      Cancelados <span class="filtro-badge">{{ contadores().cancelado }}</span>
+    </button>
+  </nav>
+
+  @if (errorMensaje()) {
+    <div class="alert-error" role="alert">
+      {{ errorMensaje() }}
+    </div>
+  }
+
+  @if (cargando()) {
+    <div class="estado-vacio">Cargando registros de encuestas...</div>
+  } @else if (encuestasPaginadas().length === 0) {
+    <div class="estado-vacio">No hay encuestas en este filtro.</div>
+  } @else {
+    <!-- TABLERO DE TARJETAS -->
+    <div class="tablero-grid">
+      @for (item of encuestasPaginadas(); track item.sesion) {
+        @let expandida = expandidaSesion() === item.sesion;
+        @let accion = accionActivaSesion()[item.sesion];
+
+        <article
+          [class]="'lead-card lead-card--' + item.estado"
+          [class.lead-card--expanded]="expandida"
+          (click)="toggleExpandir(item)"
+        >
+          <!-- CABECERA SIEMPRE VISIBLE -->
+          <div class="lead-card__top">
+            <div>
+              <span class="lead-folio">Folio #{{ item.folio }}</span>
+              <h2 class="lead-nombre">{{ item.nombre }}</h2>
+            </div>
+
+            <span class="estado-pill" [class]="'estado-pill--' + item.estado">
+              {{ item.estado === 'nuevo' ? 'Nuevo' : item.estado === 'cita' ? 'Cita' : item.estado === 'rellamar' ? 'Rellamar' : 'Cancelado' }}
+            </span>
+          </div>
+
+          <div class="lead-card__resumen">
+            @if (item.telefonoLimpio) {
+              <a
+                class="tel-link"
+                [href]="'tel:' + item.telefonoLimpio"
+                (click)="$event.stopPropagation()"
+              >
+                📞 {{ item.telefono }}
+              </a>
+            } @else {
+              <span class="dato-muted">📞 {{ item.telefono }}</span>
+            }
+
+            <span class="lead-fecha">{{ item.fechaCreacion | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+
+          <!-- ACCIONES RÁPIDAS -->
+          <div class="lead-card__acciones" (click)="$event.stopPropagation()">
+            <button
+              type="button"
+              class="btn-accion btn-cita"
+              [class.btn-accion--active]="accion === 'cita'"
+              (click)="abrirPanelAccion(item.sesion, 'cita', $event)"
+            >
+              Cita ({{ item.citas.length }})
+            </button>
+
+            <button
+              type="button"
+              class="btn-accion btn-rellamar"
+              [class.btn-accion--active]="accion === 'rellamar'"
+              (click)="abrirPanelAccion(item.sesion, 'rellamar', $event)"
+            >
+              Rellamar ({{ item.rellamados.length }})
+            </button>
+
+            <button
+              type="button"
+              class="btn-accion btn-descartar"
+              [class.btn-accion--active]="accion === 'cancelado'"
+              (click)="abrirPanelAccion(item.sesion, 'cancelado', $event)"
+            >
+              Descartar
+            </button>
+          </div>
+
+          <!-- DETALLE EXPANDIDO -->
+          @if (expandida) {
+            <div class="lead-card__detalle" (click)="$event.stopPropagation()">
+              <hr class="detalle-divider" />
+
+              <div class="detalle-grid">
+                <div><strong>Lugar:</strong> {{ item.lugar || '—' }}</div>
+                <div><strong>Encuestador:</strong> {{ item.encuestador || '—' }}</div>
+                <div><strong>Dirección / CP:</strong> {{ item.direccion || '—' }}</div>
+                <div><strong>Horario llamada:</strong> {{ item.horarioLlamada || '—' }}</div>
+                <div><strong>Le gusta cocinar:</strong> {{ item.gustaCocinar || '—' }}</div>
+                <div><strong>Personas cocina:</strong> {{ item.personasCocina || '—' }}</div>
+                <div><strong>Utensilios:</strong> {{ item.utensilios || '—' }}</div>
+                <div><strong>Inversión semanal:</strong> {{ item.inversionSemanal || '—' }}</div>
+                <div><strong>Ocupación:</strong> {{ item.ocupacion || '—' }}</div>
+                <div><strong>Actitud:</strong> {{ item.actitud || '—' }}</div>
+                <div><strong>Clasificación:</strong> {{ item.clasificacion || '—' }}</div>
+              </div>
+
+              @if (item.motivoCancelacion) {
+                <div class="motivo-box">
+                  <strong>Motivo de cancelación / descarte:</strong>
+                  <p>{{ item.motivoCancelacion }}</p>
+                </div>
+              }
+
+              <!-- FORMULARIO: CITA PRESENCIAL (MÚLTIPLES EVENTOS) -->
+              @if (accion === 'cita') {
+                <div class="subform-box">
+                  <h3>Nueva cita presencial</h3>
+                  <div class="subform-row">
+                    <label class="subform-field">
+                      <span>Dirección de la cita</span>
+                      <input
+                        type="text"
+                        [(ngModel)]="getDraftCita(item.sesion, item.direccion).direccion"
+                        placeholder="Calle, número, colonia..."
+                      />
+                    </label>
+                    <label class="subform-field">
+                      <span>Fecha y hora</span>
+                      <input
+                        type="datetime-local"
+                        [(ngModel)]="getDraftCita(item.sesion, item.direccion).fecha"
+                      />
+                    </label>
+                  </div>
+                  <label class="subform-field">
+                    <span>Notas (opcional)</span>
+                    <input
+                      type="text"
+                      [(ngModel)]="getDraftCita(item.sesion, item.direccion).notas"
+                      placeholder="Detalles de acceso o confirmación"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    class="btn-guardar-sub"
+                    [disabled]="guardandoAccion() === item.sesion"
+                    (click)="guardarCita(item)"
+                  >
+                    Guardar cita
+                  </button>
+                </div>
+              }
+
+              <!-- FORMULARIO: RELLAMAR (MÚLTIPLES FECHAS POSIBLES) -->
+              @if (accion === 'rellamar') {
+                <div class="subform-box">
+                  <h3>Programar fecha posible de rellamado</h3>
+                  <div class="subform-row">
+                    <label class="subform-field">
+                      <span>Fecha y hora probable</span>
+                      <input
+                        type="datetime-local"
+                        [(ngModel)]="getDraftRellamado(item.sesion).fecha"
+                      />
+                    </label>
+                    <label class="subform-field">
+                      <span>Nota breve (opcional)</span>
+                      <input
+                        type="text"
+                        [(ngModel)]="getDraftRellamado(item.sesion).notas"
+                        placeholder="Ej. Pidió llamar después de las 18:00"
+                      />
+                    </label>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-guardar-sub"
+                    [disabled]="guardandoAccion() === item.sesion"
+                    (click)="guardarRellamado(item)"
+                  >
+                    Agregar rellamado
+                  </button>
+                </div>
+              }
+
+              <!-- FORMULARIO: DESCARTAR / CANCELAR -->
+              @if (accion === 'cancelado') {
+                <div class="subform-box">
+                  <h3>Descartar / Cancelar registro</h3>
+                  <label class="subform-field">
+                    <span>Motivo de cancelación</span>
+                    <textarea
+                      rows="2"
+                      [ngModel]="getDraftMotivo(item.sesion, item.motivoCancelacion)"
+                      (ngModelChange)="setDraftMotivo(item.sesion, $event)"
+                      placeholder="Indica por qué se descarta o cancela..."
+                    ></textarea>
+                  </label>
+                  <button
+                    type="button"
+                    class="btn-guardar-sub btn-guardar-sub--danger"
+                    [disabled]="guardandoAccion() === item.sesion"
+                    (click)="guardarCancelacion(item)"
+                  >
+                    Confirmar cancelación
+                  </button>
+                </div>
+              }
+
+              <!-- HISTORIAL DE CITAS Y RELLAMADOS -->
+              @if (item.citas.length > 0) {
+                <div class="historial-bloque">
+                  <h4>Citas programadas ({{ item.citas.length }})</h4>
+                  <ul class="historial-lista">
+                    @for (c of item.citas; track c.id || c.fecha_cita + '-' + $index) {
+                      <li>
+                        <strong>{{ c.fecha_cita | date: 'dd/MM/yyyy HH:mm' }}</strong> — {{ c.direccion }}
+                        @if (c.notas) {
+                          <span class="historial-nota">({{ c.notas }})</span>
+                        }
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+
+              @if (item.rellamados.length > 0) {
+                <div class="historial-bloque">
+                  <h4>Fechas de rellamado ({{ item.rellamados.length }})</h4>
+                  <ul class="historial-lista">
+                    @for (r of item.rellamados; track r.id || r.fecha_rellamado + '-' + $index) {
+                      <li>
+                        <strong>{{ r.fecha_rellamado | date: 'dd/MM/yyyy HH:mm' }}</strong>
+                        @if (r.notas) {
+                          <span class="historial-nota">— {{ r.notas }}</span>
+                        }
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+          }
+        </article>
+      }
+    </div>
+
+    <!-- PAGINACIÓN -->
+    @if (totalPaginas() > 1) {
+      <footer class="paginacion-bar">
+        <button
+          type="button"
+          class="btn-pag"
+          [disabled]="paginaActual() <= 1"
+          (click)="cambiarPagina(paginaActual() - 1)"
+        >
+          Anterior
+        </button>
+
+        <span class="pag-info">
+          Página {{ paginaActual() }} de {{ totalPaginas() }}
+        </span>
+
+        <button
+          type="button"
+          class="btn-pag"
+          [disabled]="paginaActual() >= totalPaginas()"
+          (click)="cambiarPagina(paginaActual() + 1)"
+        >
+          Siguiente
+        </button>
+      </footer>
+    }
+  }
+</section>
