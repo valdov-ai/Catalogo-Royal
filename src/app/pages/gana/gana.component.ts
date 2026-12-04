@@ -138,12 +138,12 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
   listo = signal(false);
 
   premios: PremioItem[] = [
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Espatula', descripcion: 'Espatula Servidora de acero.', uImg:'./assets/img/Pala.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Cuchillo 5"', descripcion: 'Cuchillo Santoku 5".', uImg:'./assets/img/Santoku.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Espatula', descripcion: 'Espatula, Precision Series.', uImg:'/assets/img/PalaCarne.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Batidor de Globo', descripcion: 'Batidor de Globo, Precision Series.', uImg:'./assets/img/GloboBatir.jpeg', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: un Cuchillo 3.5"', descripcion: 'Cuchillo Santoku 3.5".', uImg:'/assets/img/Santoku35.png', esGanador: true },
-    { label: '', backgroundColor: '#FAFAF0', premio:'Tu regalo: una Cuchara', descripcion: 'Cuchara para Pasta de acero.', uImg:'/assets/img/CucharaPasta.png', esGanador: true }
+    { label: '', backgroundColor: '#F4F7FB', premio:'Tu cocina tiene premio', descripcion: 'Cuchillo Santoku 5"', uImg:'./assets/img/Santoku.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#0B5ED7', premio:'Tu cocina tiene premio', descripcion: 'Espatula de acero', uImg:'./assets/img/Pala.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#F4F7FB', premio:'Tu cocina tiene premio', descripcion: 'Espatula - Precision Series', uImg:'/assets/img/PalaCarne.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#0B5ED7', premio:'Tu cocina tiene premio', descripcion: 'Batidor de Globo - Precision Series', uImg:'./assets/img/GloboBatir.jpeg', esGanador: true },
+    { label: '', backgroundColor: '#F4F7FB', premio:'Tu cocina tiene premio', descripcion: 'Cuchillo Santoku 3.5"', uImg:'/assets/img/Santoku35.png', esGanador: true },
+    { label: '', backgroundColor: '#0B5ED7', premio:'Tu cocina tiene premio', descripcion: 'Cuchara de acero para Pasta', uImg:'/assets/img/CucharaPasta.png', esGanador: true }
   ];
 
   girando = signal(false);
@@ -152,8 +152,8 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
 
   async ngAfterViewInit() {
     const rutasImagenes: Record<number, string> = {
-      0: './assets/img/pala-v.svg',
-      1: './assets/img/santoku-5.svg',
+      0: './assets/img/santoku-5.svg',
+      1: './assets/img/pala-v.svg',
       2: './assets/img/PalaCarne-v.svg',
       3: './assets/img/globo-v.svg',
       4: './assets/img/santoku-3V.svg',
@@ -173,7 +173,7 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
             });
         })
       ),
-      this.cargarImagen('./assets/img/example-2-overlay.svg').catch((err) => {
+      this.cargarImagen('./assets/img/ruletaMetalica.svg').catch((err) => {
         console.warn('No se pudo cargar overlayImage:', err);
         return undefined;
       })

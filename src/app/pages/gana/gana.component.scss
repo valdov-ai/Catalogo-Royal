@@ -53,8 +53,9 @@
       color: #0f172a;
     }
     .premio-desc {
-      font-size: 0.95rem;
-      color: #475569;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #12438a;
       margin-bottom: 1.5rem;
     }
     .btn-cerrar {
@@ -258,8 +259,8 @@
   z-index: 1;
   padding: 14px 36px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #2a2118 0%, #120d09 100%);
-  color: #ffd700;
+  background: linear-gradient(180deg, #bb6209 0%, #f7a44d  100%);
+  color: #62240f;
   font-size: 1.1rem;
   font-weight: 800;
   letter-spacing: 1.2px;
@@ -294,12 +295,27 @@
 }
 :host {
   /* Paleta estricta de 4 colores */
-  --c-bg: #0f172a;       /* 1. Fondo base */
+ // --c-bg: #0f172a;       /* 1. Fondo base */
   --c-surface: #1e293b;  /* 2. Header / Footer / Marcos */
   --c-gold: #d4af37;     /* 3. Acento dorado sobrio */
   --c-text: #f8fafc;     /* 4. Texto claro */
 
   display: block;
+     /* 1. Color base oscuro */
+  background-color: #0d0208;
+
+  /* 2. Capas de degradados:
+     - Capa 1: Brillo central cálido/dorado detrás de la ruleta
+     - Capa 2: Rayos de luz giratorios/radiales sutiles
+     - Capa 3: Degradado radial principal (centro iluminado, bordes oscuros tipo viñeta) */
+  background-image: 
+    radial-gradient(circle at center, rgba(255, 215, 0, 0.18) 0%, rgba(255, 140, 0, 0.05) 35%, transparent 65%),
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 255, 255, 0.03) 0deg 10deg,
+      transparent 10deg 20deg
+    ),
+    radial-gradient(circle at center, #3b0918 0%, #1a030a 60%, #090104 100%);
 }
 
 .casino-shell {
@@ -313,8 +329,8 @@
 
 /* ================= HEADER ================= */
 .casino-header {
-  background-color: #00336D;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  //background-color: #00336D;
+  //border-bottom: 1px solid rgba(212, 175, 55, 0.28);
   padding: 1.15rem 1.5rem;
   text-align: center;
 }
@@ -347,10 +363,10 @@
 
 /* Laterales con imagen de fondo y velo oscuro para no distraer */
 .casino-side {
-  position: relative;
+  /*position: relative;
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
+  background-repeat: no-repeat;*/
   background-color: var(--c-bg);
 }
 
@@ -364,15 +380,15 @@
     rgba(15, 23, 42, 0.65),
     rgba(15, 23, 42, 0.82)
   );
-}*/
+}
 
 .casino-side--left {
-  border-right: 1px solid rgba(212, 175, 55, 0.2);
+  //border-right: 1px solid rgba(212, 175, 55, 0.2);
 }
 
 .casino-side--right {
-  border-left: 1px solid rgba(212, 175, 55, 0.2);
-}
+  //border-left: 1px solid rgba(212, 175, 55, 0.2);
+}*/
 
 /* Contenedor de la ruleta */
 .casino-center {
@@ -450,13 +466,13 @@
   position: relative;
   overflow: hidden;
 
-  /* 1. Color base oscuro */
-  background-color: #0d0208;
+  /* 1. Color base oscuro 
+  background-color: #0d0208;*/
 
   /* 2. Capas de degradados:
      - Capa 1: Brillo central cálido/dorado detrás de la ruleta
      - Capa 2: Rayos de luz giratorios/radiales sutiles
-     - Capa 3: Degradado radial principal (centro iluminado, bordes oscuros tipo viñeta) */
+     - Capa 3: Degradado radial principal (centro iluminado, bordes oscuros tipo viñeta) 
   background-image: 
     radial-gradient(circle at center, rgba(255, 215, 0, 0.18) 0%, rgba(255, 140, 0, 0.05) 35%, transparent 65%),
     repeating-conic-gradient(
@@ -464,7 +480,7 @@
       rgba(255, 255, 255, 0.03) 0deg 10deg,
       transparent 10deg 20deg
     ),
-    radial-gradient(circle at center, #3b0918 0%, #1a030a 60%, #090104 100%);
+    radial-gradient(circle at center, #3b0918 0%, #1a030a 60%, #090104 100%);*/
 }
 
 /* Opcional: Destello ambiental animado detrás de la ruleta */

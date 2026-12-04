@@ -10,7 +10,6 @@
     <!-- Lateral Izquierdo con background-image -->
     <aside
       class="casino-side casino-side--left"
-      style="background-image: url('assets/img/BanerIzq.jpeg');"
       aria-hidden="true"
     ></aside>
 
@@ -40,8 +39,8 @@
 
         <div class="ls__form-card">
             <p>
-            Un asesor autorizado te visitará para una degustación gratuita en la comodidad de tu hogar, 
-            donde te mostrará en vivo cómo cocinar sin aceite ni agua y te entregará tu regalo promocional.
+            Agenda una degustación gratuita en tu casa sin compromiso. Un asesor autorizado te mostrará en vivo cómo cocinar sin aceite ni agua 
+            y te entregará tu regalo promocional.
             </p>
             
             <form id="formulario" class="ls__form" (ngSubmit)="onSubmit()">
@@ -50,7 +49,7 @@
                     <input
                     type="text"
                     name="nombre"
-                    placeholder="* Nombre"
+                    placeholder="* Nombre completo"
                     [ngModel]="lead().nombre"
                     (ngModelChange)="updateField('nombre', $event)"
                     required />
@@ -61,7 +60,7 @@
                     <input
                     type="email"
                     name="email"
-                    placeholder="* correo"
+                    placeholder="* Correo electronico"
                     [ngModel]="lead().email"
                     (ngModelChange)="updateField('email', $event)"
                      />
@@ -73,7 +72,7 @@
                     type="tel"
                     name="telefono"
                     maxlength="10"
-                    placeholder="* Telefono"
+                    placeholder="* Telefono (WhatsApp)"
                     [ngModel]="lead().telefono"
                     (ngModelChange)="updateField('telefono', $event)"
                     required />
@@ -85,7 +84,7 @@
                     type="text"
                     name="cp"
                     maxlength="500"
-                    placeholder="* Dirección"
+                    placeholder="* Direccion"
                     [ngModel]="lead().cp"
                     (ngModelChange)="updateField('cp', $event)"
                     required />
@@ -112,12 +111,12 @@
                     (ngModelChange)="updateField('terminos', $event)"
                     required
                     aria-required="true" /> Acepto los
-                    <button type="button" class="ls__link-btn" (click)="openTerminos($event)">Terminos y Condiciones</button>
+                    <button type="button" class="ls__link-btn" (click)="openTerminos($event)">Términos y Condiciones</button>
                 </label>
 
 
             <button type="submit" class="ls__submit" [disabled]="isSubmitting()">
-                {{ isSubmitting() ? 'Enviando...' : 'Confirmar Degustación' }}
+                {{ isSubmitting() ? 'Enviando...' : 'Agendar mi degustación y regalo' }}
             </button>
             </form>
        
@@ -134,7 +133,6 @@
     <!-- Lateral Derecho con background-image -->
     <aside
       class="casino-side casino-side--right"
-      style="background-image: url('assets/img/BanerDer.jpeg');"
       aria-hidden="true"
     ></aside>
   </main>
