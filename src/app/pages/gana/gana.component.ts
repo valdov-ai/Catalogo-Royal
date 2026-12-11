@@ -263,7 +263,7 @@ export class GanaComponent implements AfterViewInit, OnDestroy {
     this.mostrarModal.set(false);
     this.girando.set(true);
 
-    const indiceObjetivo = Math.floor(Math.random() * this.premios.length);
+    const indiceObjetivo = 1;//Math.floor(Math.random() * this.premios.length);
     this.wheel.spinToItem(indiceObjetivo, 4000, true, 4, 1);
   }
 

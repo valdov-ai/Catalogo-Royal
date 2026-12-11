@@ -54,7 +54,8 @@ export class TableroEncuestasComponent implements OnInit {
 
   encuestasFiltradas = computed(() => {
     const filtro = this.filtroActual();
-    const lista = this.encuestas();
+    const lista = this.encuestasPorFecha();
+    //const lista = this.encuestas();
 
     if (filtro === 'todos') {
       return lista;
@@ -75,7 +76,8 @@ export class TableroEncuestasComponent implements OnInit {
   });
 
   contadores = computed(() => {
-    const lista = this.encuestas();
+    //const lista = this.encuestas();
+    const lista = this.encuestasPorFecha();
     return {
       todos: lista.length,
       nuevo: lista.filter((e) => e.estado === 'nuevo').length,
@@ -431,4 +433,67 @@ export class TableroEncuestasComponent implements OnInit {
 
     return resultado.sort((a, b) => b.fechaCreacion.localeCompare(a.fechaCreacion));
   }
+
+  private formatearFechaLocalInput(fecha: Date): string {
+    const year = fecha.getFullYear();
+    const month = String(fecha.getMonth() + 1).padStart(2, '0');
+    const day = String(fecha.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  private obtenerFechaInicialPorDefecto(): string {
+    const fecha = new Date();
+    fecha.setDate(fecha.getDate() - 5);
+    return this.formatearFechaLocalInput(fecha);
+  }
+
+  private obtenerFechaFinalPorDefecto(): string {
+    return this.formatearFechaLocalInput(new Date());
+  }
+
+  fechaInicio = signal<string>(this.obtenerFechaInicialPorDefecto());
+  fechaFin = signal<string>(this.obtenerFechaFinalPorDefecto());
+
+  encuestasPorFecha = computed(() => {
+    const inicio = this.fechaInicio();
+    const fin = this.fechaFin();
+    const lista = this.encuestas();
+
+    if (!inicio && !fin) {
+      return lista;
+    }
+
+    const desdeMs = inicio ? new Date(`${inicio}T00:00:00`).getTime() : Number.NEGATIVE_INFINITY;
+    const hastaMs = fin ? new Date(`${fin}T23:59:59.999`).getTime() : Number.POSITIVE_INFINITY;
+
+    return lista.filter((item) => {
+      if (!item.fechaCreacion) return false;
+      const fechaItemMs = new Date(item.fechaCreacion).getTime();
+      if (Number.isNaN(fechaItemMs)) return false;
+      return fechaItemMs >= desdeMs && fechaItemMs <= hastaMs;
+    });
+  });
+
+  cambiarFechaInicio(valor: string): void {
+    this.fechaInicio.set(valor);
+    if (valor && this.fechaFin() && valor > this.fechaFin()) {
+      this.fechaFin.set(valor);
+    }
+    this.paginaActual.set(1);
+  }
+
+  cambiarFechaFin(valor: string): void {
+    this.fechaFin.set(valor);
+    if (valor && this.fechaInicio() && valor < this.fechaInicio()) {
+      this.fechaInicio.set(valor);
+    }
+    this.paginaActual.set(1);
+  }
+
+  restablecerFechas(): void {
+    this.fechaInicio.set(this.obtenerFechaInicialPorDefecto());
+    this.fechaFin.set(this.obtenerFechaFinalPorDefecto());
+    this.paginaActual.set(1);
+  }
+
 }

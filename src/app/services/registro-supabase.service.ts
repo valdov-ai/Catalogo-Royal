@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, catchError, map } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 //#region Configuración y variables Tablero
 export type EstadoSeguimiento = 'nuevo' | 'cita' | 'rellamar' | 'cancelado';
@@ -124,8 +125,8 @@ export interface RespuestaItem {
 
 @Injectable({ providedIn: 'root' })
 export class RegistroSupabaseService {
-  private readonly SUPABASE_URL = 'https://xjzcphcywxrsvoavnhkd.supabase.co';
-  private readonly SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhqemNwaGN5d3hyc3ZvYXZuaGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ3NDg4MTIsImV4cCI6MjEwMDMyNDgxMn0.Ddbdm4EFh1AQ0g2hgWq0jCr06K9Ad7yQ-4ZsHEa3ODY';
+  private readonly SUPABASE_URL = environment.supabaseUrl;
+  private readonly SUPABASE_ANON_KEY = environment.supabaseAnonKey;
   private readonly SUPABASE_API_URL = `${this.SUPABASE_URL}/rest/v1`;
 
   constructor(private http: HttpClient) {}

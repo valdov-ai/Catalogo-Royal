@@ -10,53 +10,77 @@
   </header>
 
   <!-- FILTROS DE ESTADO -->
-  <nav class="filtros-bar" aria-label="Filtrar encuestas por estado">
-    <button
-      type="button"
-      class="filtro-chip"
-      [class.filtro-chip--active]="filtroActual() === 'todos'"
-      (click)="cambiarFiltro('todos')"
-    >
-      Todos <span class="filtro-badge">{{ contadores().todos }}</span>
-    </button>
+  <div class="controles-superiores">
+    <div class="fechas-bar" aria-label="Filtrar encuestas por rango de fechas">
+      <label class="fecha-field">
+        <span>Desde</span>
+        <input
+          type="date"
+          [ngModel]="fechaInicio()"
+          (ngModelChange)="cambiarFechaInicio($event)"
+        />
+      </label>
 
-    <button
-      type="button"
-      class="filtro-chip"
-      [class.filtro-chip--active]="filtroActual() === 'nuevo'"
-      (click)="cambiarFiltro('nuevo')"
-    >
-      Nuevos <span class="filtro-badge">{{ contadores().nuevo }}</span>
-    </button>
+      <label class="fecha-field">
+        <span>Hasta</span>
+        <input
+          type="date"
+          [ngModel]="fechaFin()"
+          (ngModelChange)="cambiarFechaFin($event)"
+        />
+      </label>
 
-    <button
-      type="button"
-      class="filtro-chip"
-      [class.filtro-chip--active]="filtroActual() === 'cita'"
-      (click)="cambiarFiltro('cita')"
-    >
-      Cita <span class="filtro-badge">{{ contadores().cita }}</span>
-    </button>
+      <button type="button" class="btn-reset-fechas" (click)="restablecerFechas()">
+        Últimos 5 días
+      </button>
+    </div>
+    <nav class="filtros-bar" aria-label="Filtrar encuestas por estado">
+      <button
+        type="button"
+        class="filtro-chip"
+        [class.filtro-chip--active]="filtroActual() === 'todos'"
+        (click)="cambiarFiltro('todos')"
+      >
+        Todos <span class="filtro-badge">{{ contadores().todos }}</span>
+      </button>
 
-    <button
-      type="button"
-      class="filtro-chip"
-      [class.filtro-chip--active]="filtroActual() === 'rellamar'"
-      (click)="cambiarFiltro('rellamar')"
-    >
-      Rellamar <span class="filtro-badge">{{ contadores().rellamar }}</span>
-    </button>
+      <button
+        type="button"
+        class="filtro-chip"
+        [class.filtro-chip--active]="filtroActual() === 'nuevo'"
+        (click)="cambiarFiltro('nuevo')"
+      >
+        Nuevos <span class="filtro-badge">{{ contadores().nuevo }}</span>
+      </button>
 
-    <button
-      type="button"
-      class="filtro-chip"
-      [class.filtro-chip--active]="filtroActual() === 'cancelado'"
-      (click)="cambiarFiltro('cancelado')"
-    >
-      Cancelados <span class="filtro-badge">{{ contadores().cancelado }}</span>
-    </button>
-  </nav>
+      <button
+        type="button"
+        class="filtro-chip"
+        [class.filtro-chip--active]="filtroActual() === 'cita'"
+        (click)="cambiarFiltro('cita')"
+      >
+        Cita <span class="filtro-badge">{{ contadores().cita }}</span>
+      </button>
 
+      <button
+        type="button"
+        class="filtro-chip"
+        [class.filtro-chip--active]="filtroActual() === 'rellamar'"
+        (click)="cambiarFiltro('rellamar')"
+      >
+        Rellamar <span class="filtro-badge">{{ contadores().rellamar }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="filtro-chip"
+        [class.filtro-chip--active]="filtroActual() === 'cancelado'"
+        (click)="cambiarFiltro('cancelado')"
+      >
+        Cancelados <span class="filtro-badge">{{ contadores().cancelado }}</span>
+      </button>
+    </nav>
+  </div>
   @if (errorMensaje()) {
     <div class="alert-error" role="alert">
       {{ errorMensaje() }}
