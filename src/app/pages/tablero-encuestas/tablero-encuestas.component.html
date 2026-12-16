@@ -1,327 +1,261 @@
 <section class="tablero-page">
   <header class="tablero-header">
-    <div>
-      <p class="tablero-eyebrow">MUSEMEX • SEGUIMIENTO DE LEADS</p>
+    <div class="tablero-header__titles">
+      <p class="tablero-eyebrow">Seguimiento comercial</p>
+      <h1 class="tablero-title">Tablero de Encuestas</h1>
     </div>
 
-    <button type="button" class="btn-refresh" (click)="cargarTablero()" [disabled]="cargando()">
-      {{ cargando() ? 'Actualizando...' : 'Actualizar' }}
-    </button>
+    <div class="header-actions">
+      <div class="vista-tabs" role="tablist" aria-label="Cambiar vista">
+        <button
+          type="button"
+          role="tab"
+          class="vista-tab"
+          [class.vista-tab--active]="vistaActiva() === 'tablero'"
+          [attr.aria-selected]="vistaActiva() === 'tablero'"
+          (click)="cambiarVista('tablero')"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          Tablero
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          class="vista-tab"
+          [class.vista-tab--active]="vistaActiva() === 'agenda'"
+          [attr.aria-selected]="vistaActiva() === 'agenda'"
+          (click)="cambiarVista('agenda')"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Agenda
+        </button>
+      </div>
+
+      <button type="button" class="btn-refresh" [disabled]="cargando()" (click)="cargarTablero()">
+        <svg
+          class="btn-refresh__icon"
+          [class.btn-refresh__icon--spinning]="cargando()"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+        {{ cargando() ? 'Actualizando...' : 'Actualizar' }}
+      </button>
+    </div>
   </header>
 
-  <!-- FILTROS DE ESTADO -->
-  <div class="controles-superiores">
-    <div class="fechas-bar" aria-label="Filtrar encuestas por rango de fechas">
-      <label class="fecha-field">
-        <span>Desde</span>
-        <input
-          type="date"
-          [ngModel]="fechaInicio()"
-          (ngModelChange)="cambiarFechaInicio($event)"
-        />
-      </label>
-
-      <label class="fecha-field">
-        <span>Hasta</span>
-        <input
-          type="date"
-          [ngModel]="fechaFin()"
-          (ngModelChange)="cambiarFechaFin($event)"
-        />
-      </label>
-
-      <button type="button" class="btn-reset-fechas" (click)="restablecerFechas()">
-        Últimos 5 días
-      </button>
-    </div>
-    <nav class="filtros-bar" aria-label="Filtrar encuestas por estado">
-      <button
-        type="button"
-        class="filtro-chip"
-        [class.filtro-chip--active]="filtroActual() === 'todos'"
-        (click)="cambiarFiltro('todos')"
-      >
-        Todos <span class="filtro-badge">{{ contadores().todos }}</span>
-      </button>
-
-      <button
-        type="button"
-        class="filtro-chip"
-        [class.filtro-chip--active]="filtroActual() === 'nuevo'"
-        (click)="cambiarFiltro('nuevo')"
-      >
-        Nuevos <span class="filtro-badge">{{ contadores().nuevo }}</span>
-      </button>
-
-      <button
-        type="button"
-        class="filtro-chip"
-        [class.filtro-chip--active]="filtroActual() === 'cita'"
-        (click)="cambiarFiltro('cita')"
-      >
-        Cita <span class="filtro-badge">{{ contadores().cita }}</span>
-      </button>
-
-      <button
-        type="button"
-        class="filtro-chip"
-        [class.filtro-chip--active]="filtroActual() === 'rellamar'"
-        (click)="cambiarFiltro('rellamar')"
-      >
-        Rellamar <span class="filtro-badge">{{ contadores().rellamar }}</span>
-      </button>
-
-      <button
-        type="button"
-        class="filtro-chip"
-        [class.filtro-chip--active]="filtroActual() === 'cancelado'"
-        (click)="cambiarFiltro('cancelado')"
-      >
-        Cancelados <span class="filtro-badge">{{ contadores().cancelado }}</span>
-      </button>
-    </nav>
-  </div>
   @if (errorMensaje()) {
     <div class="alert-error" role="alert">
-      {{ errorMensaje() }}
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>{{ errorMensaje() }}</span>
     </div>
   }
 
-  @if (cargando()) {
-    <div class="estado-vacio">Cargando registros de encuestas...</div>
-  } @else if (encuestasPaginadas().length === 0) {
-    <div class="estado-vacio">No hay encuestas en este filtro.</div>
-  } @else {
-    <!-- TABLERO DE TARJETAS -->
+  <!-- ==================== VISTA 1: TABLERO ==================== -->
+  @if (vistaActiva() === 'tablero') {
+    <div class="controles-superiores">
+      <div class="controles-izquierda">
+        <div class="fechas-bar" aria-label="Filtrar encuestas por rango de fechas">
+          <label class="fecha-field">
+            <span>Desde</span>
+            <input
+              type="date"
+              [ngModel]="fechaInicio()"
+              (ngModelChange)="cambiarFechaInicio($event)"
+            />
+          </label>
+
+          <span class="fecha-sep" aria-hidden="true">→</span>
+
+          <label class="fecha-field">
+            <span>Hasta</span>
+            <input
+              type="date"
+              [ngModel]="fechaFin()"
+              (ngModelChange)="cambiarFechaFin($event)"
+            />
+          </label>
+
+        </div>
+      </div>
+
+      <nav class="filtros-bar" aria-label="Filtrar encuestas por estado">
+        <button
+          type="button"
+          class="filtro-chip"
+          [class.filtro-chip--active]="filtroActual() === 'todos'"
+          (click)="cambiarFiltro('todos')"
+        >
+          Todos <span class="filtro-badge">{{ contadores().todos }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="filtro-chip filtro-chip--nuevo"
+          [class.filtro-chip--active]="filtroActual() === 'nuevo'"
+          (click)="cambiarFiltro('nuevo')"
+        >
+          <span class="estado-dot estado-dot--nuevo"></span>
+          Nuevos <span class="filtro-badge">{{ contadores().nuevo }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="filtro-chip filtro-chip--cita"
+          [class.filtro-chip--active]="filtroActual() === 'cita'"
+          (click)="cambiarFiltro('cita')"
+        >
+          <span class="estado-dot estado-dot--cita"></span>
+          Cita <span class="filtro-badge">{{ contadores().cita }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="filtro-chip filtro-chip--rellamar"
+          [class.filtro-chip--active]="filtroActual() === 'rellamar'"
+          (click)="cambiarFiltro('rellamar')"
+        >
+          <span class="estado-dot estado-dot--rellamar"></span>
+          Rellamar <span class="filtro-badge">{{ contadores().rellamar }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="filtro-chip filtro-chip--cancelado"
+          [class.filtro-chip--active]="filtroActual() === 'cancelado'"
+          (click)="cambiarFiltro('cancelado')"
+        >
+          <span class="estado-dot estado-dot--cancelado"></span>
+          Cancelados <span class="filtro-badge">{{ contadores().cancelado }}</span>
+        </button>
+      </nav>
+    </div>
+
+    @if (!cargando() && encuestasPaginadas().length === 0) {
+      <div class="estado-vacio">
+        <p class="estado-vacio__titulo">Sin resultados en esta vista</p>
+        <p class="estado-vacio__sub">No hay encuestas registradas para el filtro o rango de fechas seleccionado.</p>
+      </div>
+    }
+
     <div class="tablero-grid">
       @for (item of encuestasPaginadas(); track item.sesion) {
-        @let expandida = expandidaSesion() === item.sesion;
         @let accion = accionActivaSesion()[item.sesion];
 
         <article
           [class]="'lead-card lead-card--' + item.estado"
-          [class.lead-card--expanded]="expandida"
-          (click)="toggleExpandir(item)"
+          (click)="abrirModalDetalle(item)"
         >
-          <!-- CABECERA SIEMPRE VISIBLE -->
           <div class="lead-card__top">
-            <div>
-              <span class="lead-folio">Folio #{{ item.folio }}</span>
-              <h2 class="lead-nombre">{{ item.nombre }}</h2>
+            <div class="lead-card__identity">
+              <div class="lead-meta-row">
+                <span class="lead-folio">Folio #{{ item.folio }}</span>
+                <span class="lead-meta-sep">•</span>
+                <span class="lead-fecha">{{ item.fechaCreacion | date: 'dd MMM, HH:mm' }}</span>
+              </div>
+              <h2 class="lead-nombre" [title]="item.nombre">{{ item.nombre }}</h2>
             </div>
 
-            <span class="estado-pill" [class]="'estado-pill--' + item.estado">
-              {{ item.estado === 'nuevo' ? 'Nuevo' : item.estado === 'cita' ? 'Cita' : item.estado === 'rellamar' ? 'Rellamar' : 'Cancelado' }}
+            <span class="estado-pill" [class]="'estado-pill estado-pill--' + item.estado">
+              {{
+                item.estado === 'nuevo'
+                  ? 'Nuevo'
+                  : item.estado === 'cita'
+                  ? 'Cita'
+                  : item.estado === 'rellamar'
+                  ? 'Rellamar'
+                  : 'Cancelado'
+              }}
             </span>
           </div>
 
-          <div class="lead-card__resumen">
+          <div class="lead-card__contacto">
             @if (item.telefonoLimpio) {
               <a
-                class="tel-link"
+                class="tel-pill"
                 [href]="'tel:' + item.telefonoLimpio"
+                title="Llamar al prospecto"
                 (click)="$event.stopPropagation()"
               >
-                📞 {{ item.telefono }}
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>{{ item.telefono }}</span>
               </a>
             } @else {
-              <span class="dato-muted">📞 {{ item.telefono }}</span>
+              <span class="dato-muted">{{ item.telefono || 'Sin teléfono' }}</span>
             }
 
-            <span class="lead-fecha">{{ item.fechaCreacion | date: 'dd/MM/yyyy HH:mm' }}</span>
+            <span class="lead-detalle-hint">Ver ficha →</span>
           </div>
 
-          <!-- ACCIONES RÁPIDAS -->
           <div class="lead-card__acciones" (click)="$event.stopPropagation()">
             <button
               type="button"
               class="btn-accion btn-cita"
-              [class.btn-accion--active]="accion === 'cita'"
+              [class.btn-accion--active]="item.estado === 'cita' || accion === 'cita'"
               (click)="abrirPanelAccion(item.sesion, 'cita', $event)"
             >
-              Cita ({{ item.citas.length }})
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Cita
             </button>
 
             <button
               type="button"
               class="btn-accion btn-rellamar"
-              [class.btn-accion--active]="accion === 'rellamar'"
+              [class.btn-accion--active]="item.estado === 'rellamar' || accion === 'rellamar'"
               (click)="abrirPanelAccion(item.sesion, 'rellamar', $event)"
             >
-              Rellamar ({{ item.rellamados.length }})
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Rellamar
             </button>
 
             <button
               type="button"
               class="btn-accion btn-descartar"
-              [class.btn-accion--active]="accion === 'cancelado'"
+              [class.btn-accion--active]="item.estado === 'cancelado' || accion === 'cancelado'"
               (click)="abrirPanelAccion(item.sesion, 'cancelado', $event)"
             >
               Descartar
             </button>
           </div>
-
-          <!-- DETALLE EXPANDIDO -->
-          @if (expandida) {
-            <div class="lead-card__detalle" (click)="$event.stopPropagation()">
-              <hr class="detalle-divider" />
-
-              <div class="detalle-grid">
-                <div><strong>Lugar:</strong> {{ item.lugar || '—' }}</div>
-                <div><strong>Encuestador:</strong> {{ item.encuestador || '—' }}</div>
-                <div><strong>Dirección / CP:</strong> {{ item.direccion || '—' }}</div>
-                <div><strong>Horario llamada:</strong> {{ item.horarioLlamada || '—' }}</div>
-                <div><strong>Le gusta cocinar:</strong> {{ item.gustaCocinar || '—' }}</div>
-                <div><strong>Personas cocina:</strong> {{ item.personasCocina || '—' }}</div>
-                <div><strong>Utensilios:</strong> {{ item.utensilios || '—' }}</div>
-                <div><strong>Inversión semanal:</strong> {{ item.inversionSemanal || '—' }}</div>
-                <div><strong>Ocupación:</strong> {{ item.ocupacion || '—' }}</div>
-                <div><strong>Actitud:</strong> {{ item.actitud || '—' }}</div>
-                <div><strong>Clasificación:</strong> {{ item.clasificacion || '—' }}</div>
-              </div>
-
-              @if (item.motivoCancelacion) {
-                <div class="motivo-box">
-                  <strong>Motivo de cancelación / descarte:</strong>
-                  <p>{{ item.motivoCancelacion }}</p>
-                </div>
-              }
-
-              <!-- FORMULARIO: CITA PRESENCIAL (MÚLTIPLES EVENTOS) -->
-              @if (accion === 'cita') {
-                <div class="subform-box">
-                  <h3>Nueva cita presencial</h3>
-                  <div class="subform-row">
-                    <label class="subform-field">
-                      <span>Dirección de la cita</span>
-                      <input
-                        type="text"
-                        [(ngModel)]="getDraftCita(item.sesion, item.direccion).direccion"
-                        placeholder="Calle, número, colonia..."
-                      />
-                    </label>
-                    <label class="subform-field">
-                      <span>Fecha y hora</span>
-                      <input
-                        type="datetime-local"
-                        [(ngModel)]="getDraftCita(item.sesion, item.direccion).fecha"
-                      />
-                    </label>
-                  </div>
-                  <label class="subform-field">
-                    <span>Notas (opcional)</span>
-                    <input
-                      type="text"
-                      [(ngModel)]="getDraftCita(item.sesion, item.direccion).notas"
-                      placeholder="Detalles de acceso o confirmación"
-                    />
-                  </label>
-                  <button
-                    type="button"
-                    class="btn-guardar-sub"
-                    [disabled]="guardandoAccion() === item.sesion"
-                    (click)="guardarCita(item)"
-                  >
-                    Guardar cita
-                  </button>
-                </div>
-              }
-
-              <!-- FORMULARIO: RELLAMAR (MÚLTIPLES FECHAS POSIBLES) -->
-              @if (accion === 'rellamar') {
-                <div class="subform-box">
-                  <h3>Programar fecha posible de rellamado</h3>
-                  <div class="subform-row">
-                    <label class="subform-field">
-                      <span>Fecha y hora probable</span>
-                      <input
-                        type="datetime-local"
-                        [(ngModel)]="getDraftRellamado(item.sesion).fecha"
-                      />
-                    </label>
-                    <label class="subform-field">
-                      <span>Nota breve (opcional)</span>
-                      <input
-                        type="text"
-                        [(ngModel)]="getDraftRellamado(item.sesion).notas"
-                        placeholder="Ej. Pidió llamar después de las 18:00"
-                      />
-                    </label>
-                  </div>
-                  <button
-                    type="button"
-                    class="btn-guardar-sub"
-                    [disabled]="guardandoAccion() === item.sesion"
-                    (click)="guardarRellamado(item)"
-                  >
-                    Agregar rellamado
-                  </button>
-                </div>
-              }
-
-              <!-- FORMULARIO: DESCARTAR / CANCELAR -->
-              @if (accion === 'cancelado') {
-                <div class="subform-box">
-                  <h3>Descartar / Cancelar registro</h3>
-                  <label class="subform-field">
-                    <span>Motivo de cancelación</span>
-                    <textarea
-                      rows="2"
-                      [ngModel]="getDraftMotivo(item.sesion, item.motivoCancelacion)"
-                      (ngModelChange)="setDraftMotivo(item.sesion, $event)"
-                      placeholder="Indica por qué se descarta o cancela..."
-                    ></textarea>
-                  </label>
-                  <button
-                    type="button"
-                    class="btn-guardar-sub btn-guardar-sub--danger"
-                    [disabled]="guardandoAccion() === item.sesion"
-                    (click)="guardarCancelacion(item)"
-                  >
-                    Confirmar cancelación
-                  </button>
-                </div>
-              }
-
-              <!-- HISTORIAL DE CITAS Y RELLAMADOS -->
-              @if (item.citas.length > 0) {
-                <div class="historial-bloque">
-                  <h4>Citas programadas ({{ item.citas.length }})</h4>
-                  <ul class="historial-lista">
-                    @for (c of item.citas; track c.id || c.fecha_cita + '-' + $index) {
-                      <li>
-                        <strong>{{ c.fecha_cita | date: 'dd/MM/yyyy HH:mm' }}</strong> — {{ c.direccion }}
-                        @if (c.notas) {
-                          <span class="historial-nota">({{ c.notas }})</span>
-                        }
-                      </li>
-                    }
-                  </ul>
-                </div>
-              }
-
-              @if (item.rellamados.length > 0) {
-                <div class="historial-bloque">
-                  <h4>Fechas de rellamado ({{ item.rellamados.length }})</h4>
-                  <ul class="historial-lista">
-                    @for (r of item.rellamados; track r.id || r.fecha_rellamado + '-' + $index) {
-                      <li>
-                        <strong>{{ r.fecha_rellamado | date: 'dd/MM/yyyy HH:mm' }}</strong>
-                        @if (r.notas) {
-                          <span class="historial-nota">— {{ r.notas }}</span>
-                        }
-                      </li>
-                    }
-                  </ul>
-                </div>
-              }
-            </div>
-          }
         </article>
       }
     </div>
 
-    <!-- PAGINACIÓN -->
     @if (totalPaginas() > 1) {
       <footer class="paginacion-bar">
         <button
@@ -330,22 +264,491 @@
           [disabled]="paginaActual() <= 1"
           (click)="cambiarPagina(paginaActual() - 1)"
         >
-          Anterior
+          ‹ Anterior
         </button>
-
-        <span class="pag-info">
-          Página {{ paginaActual() }} de {{ totalPaginas() }}
-        </span>
-
+        <span class="pag-info">Página <strong>{{ paginaActual() }}</strong> de {{ totalPaginas() }}</span>
         <button
           type="button"
           class="btn-pag"
           [disabled]="paginaActual() >= totalPaginas()"
           (click)="cambiarPagina(paginaActual() + 1)"
         >
-          Siguiente
+          Siguiente ›
         </button>
       </footer>
     }
+  }
+
+  <!-- ==================== VISTA 2: AGENDA / CALENDARIO DE CITAS ==================== -->
+  @if (vistaActiva() === 'agenda') {
+    <div class="agenda-layout">
+      <div class="calendario-card">
+        <div class="calendario-toolbar">
+          <h2 class="calendario-mes-titulo">{{ tituloPeriodoCalendario() }}</h2>
+
+          <div class="calendario-controles">
+            <div class="modo-switcher" role="group" aria-label="Modo de calendario">
+              <button
+                type="button"
+                class="modo-btn"
+                [class.modo-btn--active]="modoCalendario() === 'dia'"
+                (click)="cambiarModoCalendario('dia')"
+              >
+                Día
+              </button>
+              <button
+                type="button"
+                class="modo-btn"
+                [class.modo-btn--active]="modoCalendario() === 'semana'"
+                (click)="cambiarModoCalendario('semana')"
+              >
+                Semana
+              </button>
+              <button
+                type="button"
+                class="modo-btn"
+                [class.modo-btn--active]="modoCalendario() === 'mes'"
+                (click)="cambiarModoCalendario('mes')"
+              >
+                Mes
+              </button>
+            </div>
+
+            <div class="calendario-nav">
+              <button type="button" class="btn-cal-nav" (click)="navegarPeriodoCalendario(-1)">
+                ‹ Anterior
+              </button>
+              <button type="button" class="btn-cal-nav btn-cal-nav--hoy" (click)="irAHoyCalendario()">
+                Hoy
+              </button>
+              <button type="button" class="btn-cal-nav" (click)="navegarPeriodoCalendario(1)">
+                Siguiente ›
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODO DÍA -->
+        @if (modoCalendario() === 'dia') {
+          @if (citasPeriodoDia().length === 0) {
+            <div class="agenda-dia-vacio">
+              No hay citas asignadas para este día.
+            </div>
+          } @else {
+            <div class="agenda-lista-horas">
+              @for (cita of citasPeriodoDia(); track $index) {
+                <article class="agenda-cita-item" (click)="irADetalleCita(cita.sesion)">
+                  <div class="agenda-cita-hora-col">
+                    <span class="agenda-cita-hora">{{ cita.horaTexto }}</span>
+                    <span class="agenda-cita-folio">#{{ cita.folio }}</span>
+                  </div>
+
+                  <div class="agenda-cita-info">
+                    <h4 class="agenda-cita-nombre">{{ cita.nombre }}</h4>
+                    <p class="agenda-cita-dir">{{ cita.direccion }}</p>
+                    @if (cita.notas) {
+                      <p class="agenda-cita-notas">Nota: {{ cita.notas }}</p>
+                    }
+                    <div class="agenda-cita-footer">
+                      @if (cita.telefonoLimpio) {
+                        <a
+                          class="tel-link"
+                          [href]="'tel:' + cita.telefonoLimpio"
+                          (click)="$event.stopPropagation()"
+                        >
+                          {{ cita.telefono }}
+                        </a>
+                      }
+                      <span class="ver-detalle-link">Ver registro completo →</span>
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        }
+
+        <!-- MODO SEMANA -->
+        @if (modoCalendario() === 'semana') {
+          <div class="semana-lista">
+            @for (dia of diasSemanaActual(); track dia.fechaKey; let idx = $index) {
+              <div
+                class="semana-dia-bloque"
+                [class.semana-dia-bloque--hoy]="dia.esHoy"
+                [class.semana-dia-bloque--selected]="diaSeleccionadoAgenda() === dia.fechaKey"
+                (click)="seleccionarDiaAgenda(dia.fechaKey)"
+              >
+                <div class="semana-dia-cabecera">
+                  <span class="semana-dia-nombre">
+                    {{ diasSemanaLabels[idx] }} {{ dia.numeroDia }}
+                  </span>
+                  <span class="celda-count">{{ dia.citas.length }}</span>
+                </div>
+
+                @if (dia.citas.length === 0) {
+                  <p class="semana-sin-citas">Sin citas</p>
+                } @else {
+                  <div class="semana-citas-stack">
+                    @for (cita of dia.citas; track $index) {
+                      <button
+                        type="button"
+                        class="evento-pill"
+                        (click)="$event.stopPropagation(); irADetalleCita(cita.sesion)"
+                      >
+                        <span class="evento-hora">{{ cita.horaTexto }}</span>
+                        <span class="evento-nombre">{{ cita.nombre }} — {{ cita.direccion }}</span>
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        <!-- MODO MES -->
+        @if (modoCalendario() === 'mes') {
+          <div class="calendario-grid-head">
+            @for (diaLabel of diasSemanaLabels; track diaLabel) {
+              <div class="calendario-weekday">{{ diaLabel }}</div>
+            }
+          </div>
+
+          <div class="calendario-grid-body">
+            @for (celda of diasCalendario(); track celda.fechaKey) {
+              <div
+                class="calendario-celda"
+                [class.calendario-celda--fuera]="!celda.esMesActual"
+                [class.calendario-celda--hoy]="celda.esHoy"
+                [class.calendario-celda--selected]="diaSeleccionadoAgenda() === celda.fechaKey"
+                (click)="seleccionarDiaAgenda(celda.fechaKey)"
+              >
+                <div class="celda-header">
+                  <span class="celda-num">{{ celda.numeroDia }}</span>
+                  @if (celda.citas.length > 0) {
+                    <span class="celda-count">{{ celda.citas.length }}</span>
+                  }
+                </div>
+
+                <div class="celda-eventos">
+                  @for (cita of celda.citas; track $index) {
+                    <button
+                      type="button"
+                      class="evento-pill"
+                      [title]="cita.horaTexto + ' - ' + cita.nombre + ' (' + cita.direccion + ')'"
+                      (click)="$event.stopPropagation(); irADetalleCita(cita.sesion)"
+                    >
+                      <span class="evento-hora">{{ cita.horaTexto }}</span>
+                      <span class="evento-nombre">{{ cita.nombre }}</span>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      @if (modoCalendario() !== 'dia') {
+        <aside class="agenda-dia-panel">
+          <div class="agenda-dia-header">
+            <span class="agenda-dia-eyebrow">Citas del día</span>
+            <h3 class="agenda-dia-titulo">
+              {{ diaSeleccionadoAgenda() + 'T12:00:00' | date: "EEEE d 'de' MMMM, yyyy" }}
+            </h3>
+          </div>
+
+          @if (citasDiaSeleccionado().length === 0) {
+            <div class="agenda-dia-vacio">
+              No hay citas programadas para esta fecha. Selecciona otro día en el calendario o agenda una cita desde el tablero.
+            </div>
+          } @else {
+            <div class="agenda-lista-horas">
+              @for (cita of citasDiaSeleccionado(); track $index) {
+                <article class="agenda-cita-item" (click)="irADetalleCita(cita.sesion)">
+                  <div class="agenda-cita-hora-col">
+                    <span class="agenda-cita-hora">{{ cita.horaTexto }}</span>
+                    <span class="agenda-cita-folio">#{{ cita.folio }}</span>
+                  </div>
+
+                  <div class="agenda-cita-info">
+                    <h4 class="agenda-cita-nombre">{{ cita.nombre }}</h4>
+                    <p class="agenda-cita-dir">{{ cita.direccion }}</p>
+                    @if (cita.notas) {
+                      <p class="agenda-cita-notas">Nota: {{ cita.notas }}</p>
+                    }
+                    <div class="agenda-cita-footer">
+                      @if (cita.telefonoLimpio) {
+                        <a
+                          class="tel-link"
+                          [href]="'tel:' + cita.telefonoLimpio"
+                          (click)="$event.stopPropagation()"
+                        >
+                          {{ cita.telefono }}
+                        </a>
+                      }
+                      <span class="ver-detalle-link">Ver registro completo →</span>
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </aside>
+      }
+    </div>
+  }
+
+  <!-- ==================== MODAL DE DETALLE DEL REGISTRO ==================== -->
+  @if (encuestaModal(); as item) {
+    @let accion = accionActivaSesion()[item.sesion];
+
+    <div class="modal-backdrop" (click)="cerrarModalDetalle()">
+      <div
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="'Detalle de ' + item.nombre"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="modal-header">
+          <div>
+            <span class="lead-folio">Folio #{{ item.folio }}</span>
+            <h2 class="modal-title">{{ item.nombre }}</h2>
+          </div>
+
+          <div class="modal-header-right">
+            <span class="estado-pill" [class]="'estado-pill estado-pill--' + item.estado">
+              {{
+                item.estado === 'nuevo'
+                  ? 'Nuevo'
+                  : item.estado === 'cita'
+                  ? 'Cita'
+                  : item.estado === 'rellamar'
+                  ? 'Rellamar'
+                  : 'Cancelado'
+              }}
+            </span>
+
+            <button
+              type="button"
+              class="btn-modal-close"
+              aria-label="Cerrar detalle"
+              (click)="cerrarModalDetalle()"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-resumen-bar">
+            @if (item.telefonoLimpio) {
+              <a class="tel-pill" [href]="'tel:' + item.telefonoLimpio">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>{{ item.telefono }}</span>
+              </a>
+            } @else {
+              <span class="dato-muted">{{ item.telefono }}</span>
+            }
+
+            <span class="lead-fecha">Registrado: {{ item.fechaCreacion | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+
+          <div class="detalle-grid">
+            <div class="detalle-item">
+              <span class="detalle-label">Dirección</span>
+              <span class="detalle-valor">{{ item.direccion || 'No capturada' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">Horario llamada</span>
+              <span class="detalle-valor">{{ item.horarioLlamada || 'No especificado' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">¿Le gusta cocinar?</span>
+              <span class="detalle-valor">{{ item.gustaCocinar || '-' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">Personas para las que cocina</span>
+              <span class="detalle-valor">{{ item.personasCocina || '-' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">Utensilios actuales</span>
+              <span class="detalle-valor">{{ item.utensilios || '-' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">Inversión semanal hogar</span>
+              <span class="detalle-valor">{{ item.inversionSemanal || '-' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">Ocupación</span>
+              <span class="detalle-valor">{{ item.ocupacion || '-' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">Actitud</span>
+              <span class="detalle-valor">{{ item.actitud || '-' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">Clasificación</span>
+              <span class="detalle-valor">{{ item.clasificacion || '-' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">Encuestador</span>
+              <span class="detalle-valor">{{ item.encuestador || '-' }}</span>
+            </div>
+            <div class="detalle-item">
+              <span class="detalle-label">Lugar</span>
+              <span class="detalle-valor">{{ item.lugar || '-' }}</span>
+            </div>
+          </div>
+
+          @if (item.estado === 'cancelado' && item.motivoCancelacion) {
+            <div class="motivo-box">
+              <strong>Motivo de cancelación:</strong>
+              <p>{{ item.motivoCancelacion }}</p>
+            </div>
+          }
+
+          <div class="modal-acciones-bar">
+            <button
+              type="button"
+              class="btn-accion btn-cita"
+              [class.btn-accion--active]="item.estado === 'cita' || accion === 'cita'"
+              (click)="abrirPanelAccion(item.sesion, 'cita', $event)"
+            >
+              Cita
+            </button>
+
+            <button
+              type="button"
+              class="btn-accion btn-rellamar"
+              [class.btn-accion--active]="item.estado === 'rellamar' || accion === 'rellamar'"
+              (click)="abrirPanelAccion(item.sesion, 'rellamar', $event)"
+            >
+              Rellamar
+            </button>
+
+            <button
+              type="button"
+              class="btn-accion btn-descartar"
+              [class.btn-accion--active]="item.estado === 'cancelado' || accion === 'cancelado'"
+              (click)="abrirPanelAccion(item.sesion, 'cancelado', $event)"
+            >
+              Descartar
+            </button>
+          </div>
+
+          @if (accion === 'cita') {
+            @let draftCita = getDraftCita(item.sesion, item.direccion);
+            <div class="subform-box">
+              <h3>Agendar cita</h3>
+              <div class="subform-row">
+                <label class="subform-field">
+                  <span>Dirección de la cita</span>
+                  <input type="text" [(ngModel)]="draftCita.direccion" />
+                </label>
+                <label class="subform-field">
+                  <span>Fecha y hora</span>
+                  <input type="datetime-local" [(ngModel)]="draftCita.fecha" />
+                </label>
+              </div>
+              <label class="subform-field">
+                <span>Notas adicionales (opcional)</span>
+                <input type="text" [(ngModel)]="draftCita.notas" />
+              </label>
+              <button
+                type="button"
+                class="btn-guardar-sub"
+                [disabled]="guardandoAccion() === item.sesion"
+                (click)="guardarCita(item)"
+              >
+                Guardar cita
+              </button>
+            </div>
+          }
+
+          @if (accion === 'rellamar') {
+            @let draftRellamado = getDraftRellamado(item.sesion);
+            <div class="subform-box">
+              <h3>Programar rellamado</h3>
+              <div class="subform-row">
+                <label class="subform-field">
+                  <span>Fecha y hora probable</span>
+                  <input type="datetime-local" [(ngModel)]="draftRellamado.fecha" />
+                </label>
+                <label class="subform-field">
+                  <span>Notas (opcional)</span>
+                  <input type="text" [(ngModel)]="draftRellamado.notas" />
+                </label>
+              </div>
+              <button
+                type="button"
+                class="btn-guardar-sub"
+                [disabled]="guardandoAccion() === item.sesion"
+                (click)="guardarRellamado(item)"
+              >
+                Agregar rellamado
+              </button>
+            </div>
+          }
+
+          @if (accion === 'cancelado') {
+            <div class="subform-box">
+              <h3>Descartar / Cancelar prospecto</h3>
+              <label class="subform-field">
+                <span>Motivo de cancelación</span>
+                <textarea
+                  rows="2"
+                  [ngModel]="getDraftMotivo(item.sesion, item.motivoCancelacion)"
+                  (ngModelChange)="setDraftMotivo(item.sesion, $event)"
+                ></textarea>
+              </label>
+              <button
+                type="button"
+                class="btn-guardar-sub btn-guardar-sub--danger"
+                [disabled]="guardandoAccion() === item.sesion"
+                (click)="guardarCancelacion(item)"
+              >
+                Confirmar cancelación
+              </button>
+            </div>
+          }
+
+          @if (item.citas.length > 0) {
+            <div class="historial-bloque">
+              <h4>Historial de citas ({{ item.citas.length }})</h4>
+              <ul class="historial-lista">
+                @for (c of item.citas; track $index) {
+                  <li>
+                    <strong>{{ c.fecha_cita | date: 'dd/MM/yyyy HH:mm' }}</strong> — {{ c.direccion }}
+                    @if (c.notas) {
+                      <span class="historial-nota">({{ c.notas }})</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          @if (item.rellamados.length > 0) {
+            <div class="historial-bloque">
+              <h4>Historial de rellamados ({{ item.rellamados.length }})</h4>
+              <ul class="historial-lista">
+                @for (r of item.rellamados; track $index) {
+                  <li>
+                    <strong>{{ r.fecha_rellamado | date: 'dd/MM/yyyy HH:mm' }}</strong>
+                    @if (r.notas) {
+                      <span class="historial-nota">— {{ r.notas }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
   }
 </section>

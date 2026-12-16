@@ -12,7 +12,9 @@ import {
 } from '../../services/registro-supabase.service';
 import { AuthService } from '../../services/auth.service';
 
-export type FiltroTablero = 'todos' | 'nuevo' | 'cita' | 'rellamar' |'cancelado';
+export type FiltroTablero = 'todos' | 'nuevo' | 'cita' | 'rellamar' | 'cancelado';
+export type VistaTablero = 'tablero' | 'agenda';
+export type ModoCalendario = 'dia' | 'semana' | 'mes';
 
 interface DraftCita {
   direccion: string;
@@ -23,6 +25,30 @@ interface DraftCita {
 interface DraftRellamado {
   fecha: string;
   notas: string;
+}
+
+export interface CitaAgendaItem {
+  id?: number | string;
+  sesion: string;
+  nombre: string;
+  telefono: string;
+  telefonoLimpio: string;
+  folio: string;
+  estadoEncuesta: EstadoSeguimiento;
+  fechaCitaIso: string;
+  fechaKey: string;
+  horaTexto: string;
+  timestamp: number;
+  direccion: string;
+  notas: string | null;
+}
+
+export interface DiaCalendario {
+  fechaKey: string;
+  numeroDia: number;
+  esMesActual: boolean;
+  esHoy: boolean;
+  citas: CitaAgendaItem[];
 }
 
 @Component({
@@ -40,10 +66,14 @@ export class TableroEncuestasComponent implements OnInit {
   guardandoAccion = signal<string | null>(null);
   errorMensaje = signal<string | null>(null);
 
+  vistaActiva = signal<VistaTablero>('tablero');
+
   encuestas = signal<EncuestaTarjeta[]>([]);
   filtroActual = signal<FiltroTablero>('todos');
-  expandidaSesion = signal<string | null>(null);
   accionActivaSesion = signal<Record<string, 'cita' | 'rellamar' | 'cancelado' | null>>({});
+
+  // Modal de detalle
+  sesionModalAbierta = signal<string | null>(null);
 
   paginaActual = signal(1);
   tamanoPagina = signal(9);
@@ -52,10 +82,73 @@ export class TableroEncuestasComponent implements OnInit {
   private draftRellamados: Record<string, DraftRellamado> = {};
   private draftMotivos: Record<string, string> = {};
 
+  private formatearFechaLocalInput(fecha: Date): string {
+    const year = fecha.getFullYear();
+    const month = String(fecha.getMonth() + 1).padStart(2, '0');
+    const day = String(fecha.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  private formatearHoraLocal(fecha: Date): string {
+    const hours = String(fecha.getHours()).padStart(2, '0');
+    const minutes = String(fecha.getMinutes()).padStart(2, '0');
+    return `${hours}:${minutes}`;
+  }
+
+  private obtenerFechaInicialPorDefecto(): string {
+    const fecha = new Date();
+    fecha.setDate(fecha.getDate() - 5);
+    return this.formatearFechaLocalInput(fecha);
+  }
+
+  private obtenerFechaFinalPorDefecto(): string {
+    return this.formatearFechaLocalInput(new Date());
+  }
+
+  private esPantallaMovilInicial(): boolean {
+    if (typeof window === 'undefined') return false;
+    return window.innerWidth < 768;
+  }
+
+  fechaInicio = signal<string>(this.obtenerFechaInicialPorDefecto());
+  fechaFin = signal<string>(this.obtenerFechaFinalPorDefecto());
+
+  // Estado del calendario
+  modoCalendario = signal<ModoCalendario>(this.esPantallaMovilInicial() ? 'dia' : 'mes');
+  fechaReferenciaCalendario = signal<Date>(new Date());
+  diaSeleccionadoAgenda = signal<string>(this.formatearFechaLocalInput(new Date()));
+
+  readonly diasSemanaLabels = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+
+  encuestaModal = computed<EncuestaTarjeta | null>(() => {
+    const sesion = this.sesionModalAbierta();
+    if (!sesion) return null;
+    return this.encuestas().find((e) => e.sesion === sesion) ?? null;
+  });
+
+  encuestasPorFecha = computed(() => {
+    const inicio = this.fechaInicio();
+    const fin = this.fechaFin();
+    const lista = this.encuestas();
+
+    if (!inicio && !fin) {
+      return lista;
+    }
+
+    const desdeMs = inicio ? new Date(`${inicio}T00:00:00`).getTime() : Number.NEGATIVE_INFINITY;
+    const hastaMs = fin ? new Date(`${fin}T23:59:59.999`).getTime() : Number.POSITIVE_INFINITY;
+
+    return lista.filter((item) => {
+      if (!item.fechaCreacion) return false;
+      const fechaItemMs = new Date(item.fechaCreacion).getTime();
+      if (Number.isNaN(fechaItemMs)) return false;
+      return fechaItemMs >= desdeMs && fechaItemMs <= hastaMs;
+    });
+  });
+
   encuestasFiltradas = computed(() => {
     const filtro = this.filtroActual();
     const lista = this.encuestasPorFecha();
-    //const lista = this.encuestas();
 
     if (filtro === 'todos') {
       return lista;
@@ -76,7 +169,6 @@ export class TableroEncuestasComponent implements OnInit {
   });
 
   contadores = computed(() => {
-    //const lista = this.encuestas();
     const lista = this.encuestasPorFecha();
     return {
       todos: lista.length,
@@ -85,6 +177,143 @@ export class TableroEncuestasComponent implements OnInit {
       rellamar: lista.filter((e) => e.estado === 'rellamar').length,
       cancelado: lista.filter((e) => e.estado === 'cancelado').length,
     };
+  });
+
+  todasLasCitasAgenda = computed<CitaAgendaItem[]>(() => {
+    const resultado: CitaAgendaItem[] = [];
+
+    for (const enc of this.encuestas()) {
+      for (const cita of enc.citas) {
+        if (!cita.fecha_cita) continue;
+        const fechaObj = new Date(cita.fecha_cita);
+        if (Number.isNaN(fechaObj.getTime())) continue;
+
+        resultado.push({
+          id: cita.id,
+          sesion: enc.sesion,
+          nombre: enc.nombre,
+          telefono: enc.telefono,
+          telefonoLimpio: enc.telefonoLimpio,
+          folio: enc.folio,
+          estadoEncuesta: enc.estado,
+          fechaCitaIso: cita.fecha_cita,
+          fechaKey: this.formatearFechaLocalInput(fechaObj),
+          horaTexto: this.formatearHoraLocal(fechaObj),
+          timestamp: fechaObj.getTime(),
+          direccion: cita.direccion || enc.direccion || 'Sin dirección especificada',
+          notas: cita.notas ?? null,
+        });
+      }
+    }
+
+    return resultado.sort((a, b) => a.timestamp - b.timestamp);
+  });
+
+  private construirMapaCitasPorDia(): Map<string, CitaAgendaItem[]> {
+    const citasPorDia = new Map<string, CitaAgendaItem[]>();
+    for (const c of this.todasLasCitasAgenda()) {
+      const list = citasPorDia.get(c.fechaKey) ?? [];
+      list.push(c);
+      citasPorDia.set(c.fechaKey, list);
+    }
+    return citasPorDia;
+  }
+
+  tituloPeriodoCalendario = computed(() => {
+    const modo = this.modoCalendario();
+    const ref = this.fechaReferenciaCalendario();
+
+    if (modo === 'dia') {
+      const texto = ref.toLocaleDateString('es-MX', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    if (modo === 'semana') {
+      const dias = this.diasSemanaActual();
+      if (!dias.length) return '';
+      const primero = new Date(`${dias[0].fechaKey}T12:00:00`);
+      const ultimo = new Date(`${dias[6].fechaKey}T12:00:00`);
+      const iniStr = primero.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
+      const finStr = ultimo.toLocaleDateString('es-MX', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+      return `${iniStr} – ${finStr}`;
+    }
+
+    const texto = ref.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' });
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+  });
+
+  diasSemanaActual = computed<DiaCalendario[]>(() => {
+    const ref = this.fechaReferenciaCalendario();
+    const hoyKey = this.formatearFechaLocalInput(new Date());
+    const citasPorDia = this.construirMapaCitasPorDia();
+
+    const offsetLunes = (ref.getDay() + 6) % 7;
+    const lunes = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - offsetLunes);
+
+    const dias: DiaCalendario[] = [];
+    for (let i = 0; i < 7; i++) {
+      const actual = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + i);
+      const fechaKey = this.formatearFechaLocalInput(actual);
+      dias.push({
+        fechaKey,
+        numeroDia: actual.getDate(),
+        esMesActual: true,
+        esHoy: fechaKey === hoyKey,
+        citas: citasPorDia.get(fechaKey) ?? [],
+      });
+    }
+
+    return dias;
+  });
+
+  diasCalendario = computed<DiaCalendario[]>(() => {
+    const base = this.fechaReferenciaCalendario();
+    const year = base.getFullYear();
+    const month = base.getMonth();
+    const hoyKey = this.formatearFechaLocalInput(new Date());
+    const citasPorDia = this.construirMapaCitasPorDia();
+
+    const primerDiaMes = new Date(year, month, 1);
+    const offsetInicio = (primerDiaMes.getDay() + 6) % 7;
+    const inicioGrid = new Date(year, month, 1 - offsetInicio);
+
+    const dias: DiaCalendario[] = [];
+    for (let i = 0; i < 42; i++) {
+      const actual = new Date(
+        inicioGrid.getFullYear(),
+        inicioGrid.getMonth(),
+        inicioGrid.getDate() + i
+      );
+      const fechaKey = this.formatearFechaLocalInput(actual);
+      dias.push({
+        fechaKey,
+        numeroDia: actual.getDate(),
+        esMesActual: actual.getMonth() === month,
+        esHoy: fechaKey === hoyKey,
+        citas: citasPorDia.get(fechaKey) ?? [],
+      });
+    }
+
+    return dias;
+  });
+
+  citasPeriodoDia = computed<CitaAgendaItem[]>(() => {
+    const key = this.formatearFechaLocalInput(this.fechaReferenciaCalendario());
+    return this.todasLasCitasAgenda().filter((c) => c.fechaKey === key);
+  });
+
+  citasDiaSeleccionado = computed<CitaAgendaItem[]>(() => {
+    const dia = this.diaSeleccionadoAgenda();
+    return this.todasLasCitasAgenda().filter((c) => c.fechaKey === dia);
   });
 
   ngOnInit(): void {
@@ -114,43 +343,95 @@ export class TableroEncuestasComponent implements OnInit {
     });
   }
 
+  cambiarVista(vista: VistaTablero): void {
+    this.vistaActiva.set(vista);
+  }
+
+  cambiarModoCalendario(modo: ModoCalendario): void {
+    this.modoCalendario.set(modo);
+    this.diaSeleccionadoAgenda.set(this.formatearFechaLocalInput(this.fechaReferenciaCalendario()));
+  }
+
+  navegarPeriodoCalendario(direccion: -1 | 1): void {
+    const modo = this.modoCalendario();
+    const ref = this.fechaReferenciaCalendario();
+
+    let nuevaFecha: Date;
+    if (modo === 'dia') {
+      nuevaFecha = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() + direccion);
+    } else if (modo === 'semana') {
+      nuevaFecha = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() + direccion * 7);
+    } else {
+      nuevaFecha = new Date(ref.getFullYear(), ref.getMonth() + direccion, 1);
+    }
+
+    this.fechaReferenciaCalendario.set(nuevaFecha);
+    this.diaSeleccionadoAgenda.set(this.formatearFechaLocalInput(nuevaFecha));
+  }
+
+  irAHoyCalendario(): void {
+    const hoy = new Date();
+    this.fechaReferenciaCalendario.set(hoy);
+    this.diaSeleccionadoAgenda.set(this.formatearFechaLocalInput(hoy));
+  }
+
+  seleccionarDiaAgenda(fechaKey: string): void {
+    this.diaSeleccionadoAgenda.set(fechaKey);
+    this.fechaReferenciaCalendario.set(new Date(`${fechaKey}T12:00:00`));
+  }
+
+  abrirModalDetalle(item: EncuestaTarjeta): void {
+    this.errorMensaje.set(null);
+    this.prepararDrafts(item);
+    this.sesionModalAbierta.set(item.sesion);
+  }
+
+  cerrarModalDetalle(): void {
+    this.sesionModalAbierta.set(null);
+  }
+
+  irADetalleCita(sesion: string): void {
+    const tarjeta = this.encuestas().find((e) => e.sesion === sesion);
+    if (!tarjeta) return;
+    this.abrirModalDetalle(tarjeta);
+  }
+
   cambiarFiltro(filtro: FiltroTablero): void {
     this.filtroActual.set(filtro);
+    this.paginaActual.set(1);
+  }
+
+  cambiarFechaInicio(valor: string): void {
+    this.fechaInicio.set(valor);
+    if (valor && this.fechaFin() && valor > this.fechaFin()) {
+      this.fechaFin.set(valor);
+    }
+    this.paginaActual.set(1);
+  }
+
+  cambiarFechaFin(valor: string): void {
+    this.fechaFin.set(valor);
+    if (valor && this.fechaInicio() && valor < this.fechaInicio()) {
+      this.fechaInicio.set(valor);
+    }
+    this.paginaActual.set(1);
+  }
+
+  restablecerFechas(): void {
+    this.fechaInicio.set(this.obtenerFechaInicialPorDefecto());
+    this.fechaFin.set(this.obtenerFechaFinalPorDefecto());
     this.paginaActual.set(1);
   }
 
   cambiarPagina(nuevaPagina: number): void {
     if (nuevaPagina >= 1 && nuevaPagina <= this.totalPaginas()) {
       this.paginaActual.set(nuevaPagina);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-
-  toggleExpandir(item: EncuestaTarjeta): void {
-    const actual = this.expandidaSesion();
-    const siguiente = actual === item.sesion ? null : item.sesion;
-    this.expandidaSesion.set(siguiente);
-
-    if (siguiente && !this.draftCitas[item.sesion]) {
-      this.draftCitas[item.sesion] = {
-        direccion: item.direccion || '',
-        fecha: '',
-        notas: '',
-      };
-    }
-    if (siguiente && !this.draftRellamados[item.sesion]) {
-      this.draftRellamados[item.sesion] = { fecha: '', notas: '' };
-    }
-    if (siguiente && this.draftMotivos[item.sesion] === undefined) {
-      this.draftMotivos[item.sesion] = item.motivoCancelacion || '';
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }
 
   abrirPanelAccion(sesion: string, tipo: 'cita' | 'rellamar' | 'cancelado', event: Event): void {
     event.stopPropagation();
-    if (this.expandidaSesion() !== sesion) {
-      this.expandidaSesion.set(sesion);
-    }
 
     const actual = this.accionActivaSesion();
     this.accionActivaSesion.set({
@@ -159,18 +440,26 @@ export class TableroEncuestasComponent implements OnInit {
     });
 
     const tarjeta = this.encuestas().find((e) => e.sesion === sesion);
-    if (tipo === 'cita' && !this.draftCitas[sesion]) {
-      this.draftCitas[sesion] = {
-        direccion: tarjeta?.direccion || '',
+    if (tarjeta) {
+      this.prepararDrafts(tarjeta);
+    }
+
+    this.sesionModalAbierta.set(sesion);
+  }
+
+  private prepararDrafts(tarjeta: EncuestaTarjeta): void {
+    if (!this.draftCitas[tarjeta.sesion]) {
+      this.draftCitas[tarjeta.sesion] = {
+        direccion: tarjeta.direccion || '',
         fecha: '',
         notas: '',
       };
     }
-    if (tipo === 'rellamar' && !this.draftRellamados[sesion]) {
-      this.draftRellamados[sesion] = { fecha: '', notas: '' };
+    if (!this.draftRellamados[tarjeta.sesion]) {
+      this.draftRellamados[tarjeta.sesion] = { fecha: '', notas: '' };
     }
-    if (tipo === 'cancelado' && this.draftMotivos[sesion] === undefined) {
-      this.draftMotivos[sesion] = tarjeta?.motivoCancelacion || '';
+    if (this.draftMotivos[tarjeta.sesion] === undefined) {
+      this.draftMotivos[tarjeta.sesion] = tarjeta.motivoCancelacion || '';
     }
   }
 
@@ -433,67 +722,4 @@ export class TableroEncuestasComponent implements OnInit {
 
     return resultado.sort((a, b) => b.fechaCreacion.localeCompare(a.fechaCreacion));
   }
-
-  private formatearFechaLocalInput(fecha: Date): string {
-    const year = fecha.getFullYear();
-    const month = String(fecha.getMonth() + 1).padStart(2, '0');
-    const day = String(fecha.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-  }
-
-  private obtenerFechaInicialPorDefecto(): string {
-    const fecha = new Date();
-    fecha.setDate(fecha.getDate() - 5);
-    return this.formatearFechaLocalInput(fecha);
-  }
-
-  private obtenerFechaFinalPorDefecto(): string {
-    return this.formatearFechaLocalInput(new Date());
-  }
-
-  fechaInicio = signal<string>(this.obtenerFechaInicialPorDefecto());
-  fechaFin = signal<string>(this.obtenerFechaFinalPorDefecto());
-
-  encuestasPorFecha = computed(() => {
-    const inicio = this.fechaInicio();
-    const fin = this.fechaFin();
-    const lista = this.encuestas();
-
-    if (!inicio && !fin) {
-      return lista;
-    }
-
-    const desdeMs = inicio ? new Date(`${inicio}T00:00:00`).getTime() : Number.NEGATIVE_INFINITY;
-    const hastaMs = fin ? new Date(`${fin}T23:59:59.999`).getTime() : Number.POSITIVE_INFINITY;
-
-    return lista.filter((item) => {
-      if (!item.fechaCreacion) return false;
-      const fechaItemMs = new Date(item.fechaCreacion).getTime();
-      if (Number.isNaN(fechaItemMs)) return false;
-      return fechaItemMs >= desdeMs && fechaItemMs <= hastaMs;
-    });
-  });
-
-  cambiarFechaInicio(valor: string): void {
-    this.fechaInicio.set(valor);
-    if (valor && this.fechaFin() && valor > this.fechaFin()) {
-      this.fechaFin.set(valor);
-    }
-    this.paginaActual.set(1);
-  }
-
-  cambiarFechaFin(valor: string): void {
-    this.fechaFin.set(valor);
-    if (valor && this.fechaInicio() && valor < this.fechaInicio()) {
-      this.fechaInicio.set(valor);
-    }
-    this.paginaActual.set(1);
-  }
-
-  restablecerFechas(): void {
-    this.fechaInicio.set(this.obtenerFechaInicialPorDefecto());
-    this.fechaFin.set(this.obtenerFechaFinalPorDefecto());
-    this.paginaActual.set(1);
-  }
-
 }
